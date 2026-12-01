@@ -1,5 +1,7 @@
 # X Neighbours
 
+<img src="assets/brand/logo.gif" alt="X Neighbours logo: a spinning smiling house with an amber X sign" width="128" height="128">
+
 [![Tests](https://github.com/Skybatan/x-neighbours/actions/workflows/tests.yml/badge.svg)](https://github.com/Skybatan/x-neighbours/actions/workflows/tests.yml)
 
 X Neighbours helps a creator catch up with the people who replied, quoted, liked, and reposted. A bot does the reading on X. The script only reads the saved JSON. It does not follow, like, post, or send messages.
@@ -337,6 +339,7 @@ GitHub Actions runs `python3 -m unittest discover -s tests -v` and this offline 
 | `founding/README.md` | How to point the waiver once a file exists |
 | `opted-out/` | Accounts removed from the global list |
 | `schemas/` | JSON shapes for a submission, the global list, and a release |
+| `assets/brand/` | Logo and bot icon, plus the design record |
 | `examples/sample/` | Fictional data and generated avatars |
 | `docs/sample-report.png` | Sample report picture, fictional people |
 | `docs/sample-report.html` | HTML source for that picture |
