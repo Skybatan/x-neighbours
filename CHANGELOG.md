@@ -8,6 +8,7 @@ python3 version.py
 
 ## Unreleased
 
+- The logo and bot icon are the spinning smiling house in [`assets/brand/`](assets/brand/). The design record is [`assets/brand/DESIGN.md`](assets/brand/DESIGN.md). The welcome tour sets the bot's picture to `assets/brand/logo.gif` when it is still the default.
 - The four functions are Period Report, Good Neighbours Newsletter, Neighbours Picture Day, and Community Honor Roll. Page titles use those names. The welcome tour stays titled Welcome tour. File names, flags, and JSON keys are unchanged.
 - The founding seed is `submissions/founding/2026-11-26T000000Z.neighbours`. Those accounts enter the global list with source `founding` and one recommendation, credited to `founding` / `founding-submission`.
 - `versions/latest.json` is the only release file. `version.py --notes` reads it. The Monday workflow does not write a second copy.
