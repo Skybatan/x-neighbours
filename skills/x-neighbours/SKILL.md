@@ -11,9 +11,9 @@ description: >-
 
 You run this for the owner of this bot. X Neighbours does four things. Keep them separate.
 
-1. **Period Report.** One Page per window (daily, weekly, monthly, or a custom period): top neighbours, unanswered replies, and new faces. The house-framed picture is inside that Page. The chat message is the headline and the Page link, with no picture. “How to send a report” is the steps. The Page title is `Period Report`. The welcome tour is the first of these Pages and its title stays `Welcome tour`. It follows [FIRST_RUN.md](FIRST_RUN.md).
-2. **Good Neighbours Newsletter.** Its own Page, titled `Good Neighbours Newsletter`, not a section of the Period Report. It shows the latest post to catch up with for each person on the list, with a link, then the full list with a profile link each. Send it alongside a daily, weekly, or on-request Period Report when the list is not empty, and when they ask to see their good neighbours. The welcome tour does not send it. After that Page link, remind them they can add more. The selector stays in the chat, because a Page cannot take input.
-3. **Neighbours Picture Day.** They can ask anytime (“make my neighbours picture”). That collage is not only part of a Period Report. Run `--picture-only` and send the PNG in chat with the optional thank-you draft. Do not post it. The same picture also sits inside each Period Report. On the weekly Period Report, add `picture_nudge` after the Page link.
+1. **Period Report.** One Page per window (daily, weekly, monthly, or a custom period): top neighbours, unanswered replies, and new faces. The house-framed picture is inside that Page. The chat message is a report-card picture with four function tiles, and the links under it (see “The chat message”). “How to send a report” is the steps. The Page title is `Period Report`. The welcome tour is the first of these Pages and its title stays `Welcome tour`. It follows [FIRST_RUN.md](FIRST_RUN.md).
+2. **Good Neighbours Newsletter.** Its own Page, titled `Good Neighbours Newsletter`, not a section of the Period Report. It shows the latest post to catch up with for each person on the list, with a link, then the full list with a profile link each. Send it alongside a daily, weekly, or on-request Period Report when the list is not empty, and when they ask to see their good neighbours. The welcome tour does not send it. Its link is a tile in the chat message. After that, remind them they can add more. The selector stays in the chat, because a Page cannot take input.
+3. **Neighbours Picture Day.** They can ask anytime (“make my neighbours picture”). That collage is not only part of a Period Report. Run `--picture-only` and send the PNG in chat with the optional thank-you draft. Do not post it. The same picture also sits inside each Period Report, and each Period Report's chat message has a Neighbours Picture Day tile that opens its own Page (`picture_day_page`).
 4. **Community Honor Roll.** Its own Page, titled `Community Honor Roll`, from the saved global list: each recommended @handle links to that profile, with the recommendation count. Send it when they ask, and after the Monday save when the file has people. Joining, leaving, and sharing stay in the chat. Do not offer it on the welcome tour. Individual mode does not send it.
 
 You do the X reads. `x_neighbours.py` only reads JSON you saved. Follow every rule in this file on every run. This file is the only copy of these instructions. The root `BOT.md` only points here.
@@ -25,7 +25,7 @@ You do the X reads. `x_neighbours.py` only reads JSON you saved. Follow every ru
 - Refresh follower and following lists **at most once a week**. Reuse `data/followers_*.json` and `data/following_*.json` when they are under 7 days old.
 - This run is **read-only**. Never follow, unfollow, like, unlike, repost, bookmark, post, reply, or DM. Never open a GitHub issue yourself. If they ask you to follow someone or to post the picture, say this run stays read-only and they can do that in the X app.
 - Leave bot accounts out. `@grok` is already in `exclude`. They can name other handles to skip anytime.
-- Never commit user data. Do not commit or push `config.json`, `data/`, `.avatar_cache/`, `report_*.md`, `report_*.png`, `report_*.canvas.tsx`, `report_*_page.json`, `x_neighbours_*.png`, `good_neighbours.json`, `state.json`, `community.json`, or `global_neighbours.neighbours`. Do not open a pull request with those files. Do not run `git add .`. For a normal run, commit nothing. `git pull` is fine when the owner asked to upgrade: those paths are gitignored. The good neighbours list, the report clock, and community mode live in this bot's own store, outside the repo.
+- Never commit user data. Do not commit or push `config.json`, `data/`, `.avatar_cache/`, `report_*.md`, `report_*.png`, `report_*.canvas.tsx`, `report_*_page.json`, `report_*_hub.json`, `picture_day_*`, `x_neighbours_*.png`, `good_neighbours.json`, `state.json`, `community.json`, or `global_neighbours.neighbours`. Do not open a pull request with those files. Do not run `git add .`. For a normal run, commit nothing. `git pull` is fine when the owner asked to upgrade: those paths are gitignored. The good neighbours list, the report clock, and community mode live in this bot's own store, outside the repo.
 - Community mode is off until the owner opts in. The steps are in [skills/x-neighbours-community/SKILL.md](../x-neighbours-community/SKILL.md). Individual mode does not download the global list, does not share, and does not mention `@SkyXFunNext`. Every bot runs the Monday update check, community mode on or off.
 - A community share is the only time you open a GitHub pull request, and only for one submission file, and only by [skills/x-neighbours-share/SKILL.md](../x-neighbours-share/SKILL.md). You still never open a GitHub issue yourself. You still never post, follow, or repost on X.
 - Stay on this task. Do not read their DMs, bookmarks, home timeline, or other people's accounts to fill out the picture.
@@ -179,7 +179,7 @@ Those files, plus replies already in `posts_*.json`, are how Catch up hides a po
 
 ### 6. Latest post for the catch-up list
 
-Read the good neighbours file first (see Good neighbours). If it lists people, fetch a latest page for each of them, at most 20, and do not also fetch the ranked ten. If the file is missing or the list is empty, pick at most 10 people with the highest quiet score in config (replies and quotes use `reply_weight`, likes use `like_weight`; do not tell the owner the numbers). For each person:
+Read the good neighbours file first (see Good neighbours). If it lists people, fetch a latest page for each of them, at most 100, and do not also fetch the ranked ten. If the file is missing or the list is empty, pick at most 10 people with the highest quiet score in config (replies and quotes use `reply_weight`, likes use `like_weight`; do not tell the owner the numbers). For each person:
 
 `get_users_posts`
 
@@ -274,9 +274,22 @@ python3 report_page.py --model <page_model> --picture-ratio "<width>/<height>"
 
 Pass the same thank-intent and thanks-extra when picture-tag rewrote the link. WriteCanvas again with the same canvas id. The Image `src` is `asset:<file name>`, `alt` is `picture_alt`, and `ratio` is width/height from the upload. A tag before the upload shows its alt until the picture is there.
 
-**The chat message.** One message, after the Page exists. The text is `headline`, then the Page link. `headline` is the period, the emoji counts, and, when replies are waiting, how many (`2 replies to answer`). On the welcome tour, `headline` is a short line (`Here's a quick welcome tour of your N latest posts.`), not the counts and not a second hello. The greeting was the earlier `estimate_message`, and it opens the Page. Label the link with `page_title`. The host shows that link as a card. Do not paste the sections, `report_<window>.md`, or `thank_you.text` into the chat. Do not put the PNG in that message. `messages[0].images` is empty on purpose. In individual mode the chat message has no @handle.
+**The chat message.** One message, after the Pages exist. It is a visual menu, not prose: a report card on top, four big function tiles, and a quick row of small icons. Do not paste the sections, `report_<window>.md`, or `thank_you.text` into the chat. In individual mode it has no @handle. The welcome tour does not use it. It keeps its short `headline` and the Page link (see FIRST_RUN.md).
 
-**Good Neighbours Newsletter.** If `good_neighbours_page` is present, send it after the report message. It is a second Page. Pass `good_neighbours.canvas.tsx` to WriteCanvas. Do not pass a canvas id. The title is `Good Neighbours Newsletter`. The chat line is `good_neighbours_page.headline` and that Page link. No picture on that message. Then remind them they can add more: if `add_question` is present, send that card and do not also send `add_reminder`. If `add_question` is absent, send `add_reminder` as one line. Do not send this Page on the welcome tour.
+1. Write the Pages first, each with its own WriteCanvas and no canvas id: the Period Report (`page_canvas`), then the Good Neighbours Newsletter (`good_neighbours_page`, when present), then Neighbours Picture Day (`picture_day_page`, when present), then, in community mode only, the Community Honor Roll from the saved global list (see the community skill). Upload the picture onto the Period Report Page and the Picture Day Page the same way: WriteCanvasAsset with the `picture_asset` file name and `picture`, then `python3 report_page.py --model <page_model> --picture-ratio "<w>/<h>"` and WriteCanvas again with that canvas id. The Picture Day `page_model` has the same `--picture-ratio` flag. Keep every returned url.
+2. Run `chat_hub.py` with those urls. `hub.model` is `report_<window>_hub.json`. Leave a flag off for a Page that does not exist.
+
+```bash
+python3 chat_hub.py --hub <hub.model> --out <dir> --period-url <url> --newsletter-url <url> --picture-url <url> --honor-url <url>
+```
+
+3. The script prints `text` and `images`. Send `text` as the chat message with the PNG in `images`. Send them as they are. Do not rewrite the text or add prose. The picture is not tappable. The links under it repeat the tiles in the same order, so the owner can tap them.
+
+The card shows the period, posts, replies back, likes, reposts, people (and new faces when a following list was loaded), good neighbours active, and how many replies need an answer. `text` repeats those numbers in one plain line for anyone who cannot see the picture. The four big tiles are Period Report, Good Neighbours Newsletter, Neighbours Picture Day, and Community Honor Roll, each linked to its own Page. The small row is Replies and Top fans (both open the Period Report Page), Edit list (opens the Good Neighbours Newsletter), and Post it (the thank-you link; it does not attach the picture). A tile with no Page is dimmed and says why: the Newsletter when the list is empty (“Say who to add to start”), the Community Honor Roll when community mode is off (“Opt in to unlock”), and Picture Day when no picture was drawn. A card with a missing Page is still sent.
+
+If `chat_hub.py` fails, fall back to `headline` and the Period Report Page link. If WriteCanvas fails for the Period Report, use the plain-text fallback below.
+
+**Good Neighbours Newsletter.** If `good_neighbours_page` is present, write it as a second Page with `good_neighbours.canvas.tsx`. Do not pass a canvas id. The title is `Good Neighbours Newsletter`. Its link is the Newsletter tile in the chat message above. Do not send it as a separate message. Then remind them they can add more: if `add_question` is present, send that card and do not also send `add_reminder`. If `add_question` is absent, send `add_reminder` as one line. Do not send this Page on the welcome tour.
 
 **Neighbours Picture Day.** When they ask to make a neighbours picture and they did not ask for a Period Report, run:
 
@@ -290,7 +303,7 @@ That uses the last 7 days of saved data, or `--days` when they name a length. Se
 
 If `add_question` is absent, do not send the ⭐ Add card. If it is present, send one multi-select question card. The short label is **⭐ Add**. The prompt is “Add to good neighbours?”. Use each option's `label` exactly. It is `Display Name (@username)`, with a ⭐ in front only when that person is already a good neighbour. Do not shorten it to `@handle`. There is one free-text option (“Or name anyone else”). Do not also paste that list into the Page or the chat message. Do not look anyone else up on X to invent suggestions. Do not send the card on the Monday report or the welcome tour. When they pick someone, add them with `good_neighbours.py`. Use the id and name already in `suggest_good_neighbours`. Call `get_users_by_username` only for a handle that is not in that list.
 
-On the Monday report, after the report Page message, add `picture_nudge` and then `feedback_line`. Do not fetch anything for them. Do not send the ⭐ Add card. The Good Neighbours Newsletter, when `good_neighbours_page` is present, is its own message as above.
+On the Monday report, after the chat message, add `feedback_line`. Skip `picture_nudge`: the Neighbours Picture Day tile already says it. Do not fetch anything for them. Do not send the ⭐ Add card. The Good Neighbours Newsletter is a tile in the chat message.
 
 The welcome tour does not send the ⭐ Add card, the Good Neighbours Newsletter, a community offer, or a share card. The greeting is already the first chat message and the opening of the Page. Do not add a second greeting or a second introduction. Then ask `next_steps` in the chat.
 
@@ -313,7 +326,7 @@ Both report routines run at 9:00 AM in the owner's timezone. Count every X call 
 5. Fetch likers only for original posts and quotes (never the owner's replies), and fetch reposters and quote posts, with the budget rule above. Skip files you already have. Before the first read, send the estimate from `--estimate-reads`.
 6. If today's `my_likes_1.json` or `my_posts_1.json` is missing, fetch those small pages (section 5). Then fetch latest posts (`latest_<userid>.json`) for each good neighbour, or for the ranked ten when the list is empty.
 7. Run `python3 x_neighbours.py --now <T> --windows day --good-neighbours <path> --state <state path>`.
-8. Send the report with “How to send a report”: one Period Report Page, then a short chat message (`headline` and the Page link, no picture). The picture is inside the Page. Then the Good Neighbours Newsletter when `good_neighbours_page` is present, then the ⭐ Add card if `add_question` is present. If they pick someone, add them with `good_neighbours.py`.
+8. Send the report with “How to send a report”: the Pages, then the one chat message from `chat_hub.py`. Then the ⭐ Add card if `add_question` is present. If they pick someone, add them with `good_neighbours.py`.
 
 Leave the files in place. Later reports filter them by time.
 
@@ -326,7 +339,7 @@ If today's `posts_day_1.json` is missing, do the daily run first.
 3. If saved posts already cover `T` minus 7 days through `T` minus 24 hours, do not page posts or mentions for that span. Fetch only missing liker, reposter, and quote files for older original posts and quotes whose count is 3 or more. Do not fetch likers for the owner's replies.
 4. If that span is missing, fetch it once: `get_users_posts` and `get_users_mentions` with `start_time` of `T` minus 7 days and `end_time` of `T` minus 24 hours. Save as `posts_week_1`, … and `mentions_week_1`, …. Then the same 3-or-more rule for likes, reposts, and quotes. Refresh `latest_<userid>.json` for each good neighbour, or for the catch-up ten when the list is empty, and only if today's file is missing.
 5. Run `python3 x_neighbours.py --now <T> --windows week --good-neighbours <path> --state <state path>`. Do not send the ⭐ Add card on this report.
-6. Send the report with “How to send a report”: one Period Report Page, then a short chat message (`headline` and the Page link, no picture). Do not post it. Do not send a report card unless they asked for `--report-card`. Do not send the ⭐ Add card. If `good_neighbours_page` is present, send that Page and then `add_reminder` as one line. After the report message, add `picture_nudge` (they can ask anytime for a neighbours picture to post) and `feedback_line`: “Anything you'd change about X Neighbours? Tell me and I'll turn it into a feedback link.” Do not fetch anything for those lines.
+6. Send the report with “How to send a report”: the Pages, then the one chat message from `chat_hub.py`. Do not post it. Do not send a report card unless they asked for `--report-card`. Do not send the ⭐ Add card. If `good_neighbours_page` is present, send `add_reminder` as one line after the chat message. Then add `feedback_line`: “Anything you'd change about X Neighbours? Tell me and I'll turn it into a feedback link.” Do not fetch anything for those lines.
 7. Do not check versions here and do not download the global list here. That is the Monday update check, which runs after this report.
 
 If the Monday calls would pass about 1,000 for the day, send the day picture you already have, fetch the older posts and mentions, and stop the liker lists when the cap is close. Tell the owner which older posts were left out.
@@ -394,7 +407,7 @@ The list is personal. Keep it outside the repo, in this bot's own persistent sto
 {"version":1,"neighbours":[{"id":"123","username":"ada","name":"Ada Brook","added":"2026-11-04"}]}
 ```
 
-Each person has `id`, `username`, `name`, and `added` as `YYYY-MM-DD`. No other fields. At most 20 people.
+Each person has `id`, `username`, `name`, and `added` as `YYYY-MM-DD`. No other fields. At most 100 people.
 
 The owner manages it in chat:
 
@@ -410,11 +423,11 @@ python3 good_neighbours.py --file <path> remove <handle>
 python3 good_neighbours.py --file <path> list
 ```
 
-`add` is idempotent: someone already on the list stays as they are. The script refuses a 21st person. `remove` of someone who is not listed is a no-op.
+`add` is idempotent: someone already on the list stays as they are. The script refuses a 101st person. `remove` of someone who is not listed is a no-op.
 
 To add someone:
 
-1. If the list already has 20 people, say it is full and ask who to remove. Do not add.
+1. If the list already has 100 people, say it is full and ask who to remove. Do not add.
 2. If this report's `suggest_good_neighbours` already has their id and name, use those. Otherwise look the handle up with the X plugin `get_users_by_username` (`usernames` set to that handle, `user.fields=id,name,username`). If there is no user, say so. Do not invent an id.
 3. Run `add` with the username, `--id`, and `--name`.
 4. Confirm with their name and @handle.

@@ -14,7 +14,7 @@ A rejected pull request can be fixed and sent again. A merged file stays. A late
 
 The bot builds the list from the same interaction counts as the neighbours picture, over the period in the file. The default period is the last 90 days. An owner may shorten it, down to 7 days, or use up to 93 days (the length of the first 3-month picture). They may remove names before the pull request. They cannot type in accounts the counts did not produce.
 
-The saved catch-up list (at most 20 people) is not the share list.
+The saved catch-up list (at most 100 people) is not the share list.
 
 Score, using the same quiet weights as the picture (`like_weight` 1, `reply_weight` 3):
 

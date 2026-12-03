@@ -14,6 +14,10 @@ report_*_page.json
 /community.canvas.tsx
 /community_page.json
 x_neighbours_*.png
+picture_day_*.canvas.tsx
+picture_day_*_page.json
+/picture_day.canvas.tsx
+/picture_day_page.json
 
 # Personal files copied into the working tree. The fictional example stays tracked.
 /good_neighbours.json

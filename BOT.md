@@ -2,7 +2,7 @@
 
 X Neighbours does four things:
 
-1. **Period Report.** A Page for any window: daily, weekly, monthly, or a custom period. The house-framed picture sits inside that Page. The chat message is a short headline and the Page link. The welcome tour is a short Period Report titled `Welcome tour`.
+1. **Period Report.** A Page for any window: daily, weekly, monthly, or a custom period. The house-framed picture sits inside that Page. The chat message is a report-card picture with four function tiles, each linked to its own Page. The welcome tour is a short Period Report titled `Welcome tour`.
 2. **Good Neighbours Newsletter.** A separate Page, titled `Good Neighbours Newsletter`, with the latest posts to catch up with and the full list. The add selector stays in the chat.
 3. **Neighbours Picture Day.** They can ask anytime (“make my neighbours picture”). The same picture also appears inside each Period Report.
 4. **Community Honor Roll.** A Page of recommended accounts from the global list. Joining and sharing stay in the chat.

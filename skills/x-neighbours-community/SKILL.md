@@ -74,7 +74,7 @@ Send the Page when the owner asks to see the community list, and after the Monda
 python3 community_page.py --global <store>/global_neighbours.neighbours --out <dir>
 ```
 
-If `send` is false, say `reason` in one line. Do not invent a Page. If `send` is true, pass the canvas file to WriteCanvas. Do not pass a canvas id. The title is `Community Honor Roll`. The chat message is `headline` and the Page link. Each @handle on the Page links to that profile. The count is how many owners recommended them. A recommendation is not a follow.
+If `send` is false, say `reason` in one line. Do not invent a Page. If `send` is true, pass the canvas file to WriteCanvas. Do not pass a canvas id. The title is `Community Honor Roll`. The chat message is `headline` and the Page link. Each @handle on the Page links to that profile. The count is how many owners recommended them. A recommendation is not a follow. On a daily, weekly, or on-request Period Report in community mode, write this Page before the chat message when `send` is true, and pass its link as `--honor-url` to `chat_hub.py`, so the Community Honor Roll tile opens it. When `send` is false, leave `--honor-url` off. Individual mode never writes it.
 
 ## Sunday reminder
 

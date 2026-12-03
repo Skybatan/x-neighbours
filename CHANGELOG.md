@@ -8,6 +8,8 @@ python3 version.py
 
 ## Unreleased
 
+- The Period Report chat message is a visual menu. One picture: a report card with the headline numbers (posts, replies back, likes, reposts, people and new faces, good neighbours active, replies that need an answer), four big function tiles, and a row of small quick icons. The links repeat under it in the same order, so each tile opens its own Page. `chat_hub.py` builds it. Neighbours Picture Day now has its own Page (`picture_day_page.py`). The icons are in [`assets/brand/icons/`](assets/brand/icons/). An example is in [`docs/chat-report-example.md`](docs/chat-report-example.md). The welcome tour is unchanged.
+- The good neighbours list holds up to 100 people, not 20. A longer list no longer drops people from the Good Neighbours Newsletter or the ⭐ marks. The chat no longer carries a “only shows 20” note.
 - The logo and bot icon are the spinning smiling house in [`assets/brand/`](assets/brand/). The design record is [`assets/brand/DESIGN.md`](assets/brand/DESIGN.md). The welcome tour sets the bot's picture to `assets/brand/logo.gif` when it is still the default.
 - The four functions are Period Report, Good Neighbours Newsletter, Neighbours Picture Day, and Community Honor Roll. Page titles use those names. The welcome tour stays titled Welcome tour. File names, flags, and JSON keys are unchanged.
 - The founding seed is `submissions/founding/2026-11-26T000000Z.neighbours`. Those accounts enter the global list with source `founding` and one recommendation, credited to `founding` / `founding-submission`.

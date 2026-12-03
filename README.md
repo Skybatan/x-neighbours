@@ -8,7 +8,7 @@ X Neighbours helps a creator catch up with the people who replied, quoted, liked
 
 It does four things:
 
-1. **Period Report.** A Page for any window (daily, weekly, monthly, or a custom period), with top neighbours, unanswered replies, and new faces. The chat gets a one-line headline and the Page link. A report-card PNG is optional (`--report-card`). The welcome tour is a short Period Report; its Page title stays `Welcome tour`.
+1. **Period Report.** A Page for any window (daily, weekly, monthly, or a custom period), with top neighbours, unanswered replies, and new faces. The chat gets one visual message: a report card with the headline numbers, four big function tiles (Period Report, Good Neighbours Newsletter, Neighbours Picture Day, Community Honor Roll) each linked to its own Page, and a row of small quick links. See [docs/chat-report-example.md](docs/chat-report-example.md). `chat_hub.py` builds it. A separate report-card PNG is optional (`--report-card`). The welcome tour is a short Period Report; its Page title stays `Welcome tour`.
 2. **Good Neighbours Newsletter.** A separate Page titled Good Neighbours Newsletter. It shows the latest post to catch up with for each person on the list, then the full list with profile links. The bot sends it with a Period Report when the list is not empty, and when you ask. Adding someone stays a chat question.
 3. **Neighbours Picture Day.** Ask anytime (“make my neighbours picture”) and the bot draws the house-framed collage from saved data, with an optional thank-you draft. The weekly Period Report also reminds you. The same picture still appears inside each Period Report.
 4. **Community Honor Roll.** After you opt in, a Page titled Community Honor Roll lists recommended accounts from the shared list, each handle linking to a profile, with a recommendation count. Opt-in and sharing stay in the chat.
@@ -192,7 +192,7 @@ These are not in the repo, because they are accounts and secrets:
 | `timezone` | IANA name for the thank-you date and the Sunday reminder, such as `Europe/Stockholm`. Blank means UTC. Monday release times in `versions/` are UTC |
 | `share_branch` | Branch for the Monday raw URLs and for a share pull request. Blank uses the checked-out branch, then `main`. Set `v3` to target that branch. Community mode itself is not a config key. It lives in `community.json` in the bot store, default off |
 | `fresh_hours` | Optional. How many hours until the bot may offer a new report. Omit it and the bot estimates: 1 hour at 60 or more interactions a day, 3 hours from 15 to 59, 8 hours under 15 |
-| `good_neighbours` | Optional path to the personal list. Prefer `--good-neighbours`, because the file lives outside the repo. A missing file is an empty list. At most 20 people |
+| `good_neighbours` | Optional path to the personal list. Prefer `--good-neighbours`, because the file lives outside the repo. A missing file is an empty list. At most 100 people |
 | `report` | `both` (default), `likes`, or `replies` |
 | `per_post`, `per_day` | Extra markdown sections. Off unless you ask |
 
@@ -232,7 +232,7 @@ Pick a UTC timestamp `T` when you start: the actual current UTC time, not a left
 | 4 | `get_posts_reposted_by` | Posts with reposts. Same user fields | `reposts_<postid>` |
 | 5 | `get_posts_quoted_posts` | Posts with quotes. `post.fields=created_at,text,conversation_id`, `expansions=author_id,referenced_posts` | `quotes_<postid>` |
 | 6 | `get_users_liked_posts` and `get_users_posts` | Owner only, before Catch up. Likes: `max_results=20`, `post.fields=id,created_at`, `expansions=author_id`, at most two pages, saved as `my_likes_1` and `my_likes_2`. Own posts: `max_results=20`, no `exclude`, one page, `post.fields=created_at,text,conversation_id`, `expansions=author_id,in_reply_to_user_id,referenced_posts`, saved as `my_posts_1`. A failed call is skipped. Those replies are how Replies marks a mention answered | `my_likes_1`, `my_posts_1` |
-| 7 | `get_users_posts` | Each good neighbour (at most 20), or at most 10 catch-up people when the list is empty. `max_results=100`, `exclude` `replies` and `retweets`, `post.fields=created_at,text,conversation_id`, `expansions=author_id,in_reply_to_user_id,referenced_posts`. One more page as `latest_<userid>_p2` if the first page is all engaged | `latest_<userid>` |
+| 7 | `get_users_posts` | Each good neighbour (at most 100), or at most 10 catch-up people when the list is empty. `max_results=100`, `exclude` `replies` and `retweets`, `post.fields=created_at,text,conversation_id`, `expansions=author_id,in_reply_to_user_id,referenced_posts`. One more page as `latest_<userid>_p2` if the first page is all engaged | `latest_<userid>` |
 | 8 | `get_users_me_followers` and `get_users_me_following` | `max_results=1000`. Refresh on Mondays | `followers_1`, `following_1`, … |
 
 On a Grok Bot these tools are on the X connection. A reply counts only when its direct `replied_to` parent is one of your original posts or quotes, not one of your replies. `conversation_id` and `in_reply_to_user_id` are not enough on their own: a later reply in the same thread shares both. A quote of your post still counts. You have answered a reply when one of your own replies points `replied_to` at that reply's id. Your own posts are ignored as neighbours. Likers are fetched for original posts and quotes only, never for your replies. The picture score and the share check use that same reply count.
@@ -245,7 +245,7 @@ Likes, reposts, and quotes are one call per post:
 
 - Likers: original posts and quotes only. Never the owner's replies. The last 24 hours and `like_count` greater than 0, or days 2–7 and `like_count` at least 3.
 - Reposts and quote posts: every post, including replies. The last 24 hours: every post with that count above 0. Days 2–7: only counts of 3 or more.
-- Latest posts: one call per good neighbour (at most 20), or at most 10 when that list is empty. If that page is already all engaged, fetch one more page.
+- Latest posts: one call per good neighbour (at most 100), or at most 10 when that list is empty. If that page is already all engaged, fetch one more page.
 - Already-engaged posts: at most two like pages and one page of the owner's own posts. Reuse them for the rest of the day. A failed call does not stop the report.
 - One page is enough for almost every post. Fetch another page only while you are inside the day's budget.
 

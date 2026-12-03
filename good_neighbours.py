@@ -2,7 +2,7 @@
 """Add, remove, and list good neighbours in the bot's store JSON.
 
 The file stays outside the repo. A missing file is an empty list. The list
-holds at most 20 people. Adding someone who is already there changes nothing.
+holds at most 100 people. Adding someone who is already there changes nothing.
 
   python3 good_neighbours.py --file PATH add <handle|id> [--id ID] [--name NAME]
   python3 good_neighbours.py --file PATH remove <handle>
@@ -15,7 +15,7 @@ import sys
 from datetime import datetime, timezone
 
 
-CAP = 20
+CAP = 100
 
 
 def load(path):
@@ -96,7 +96,7 @@ def cmd_add(path, who, user_id, name):
         })
         return 1
     if len(people) >= CAP:
-        emit({"ok": False, "error": "The list is full (20). Remove someone first."})
+        emit({"ok": False, "error": "The list is full (100). Remove someone first."})
         return 2
     person = {
         "id": str(user_id),

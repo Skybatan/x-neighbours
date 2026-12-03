@@ -593,6 +593,7 @@ TOUR_NEXT_CHOICE = (
 TOUR_NEXT_LATER = (
     "Good Neighbours Newsletter, Neighbours Picture Day, and Community Honor Roll come after this tour."
 )
+GOOD_NEIGHBOURS_CAP = 100
 PICTURE_NUDGE = "Want a Neighbours Picture Day to post? Ask anytime and I'll make one."
 
 
@@ -1681,7 +1682,7 @@ def status_url(data, uid, post_id):
 
 
 def load_good_neighbours(path):
-    """Personal list. A missing file is an empty list. At most 20 people."""
+    """Personal list. A missing file is an empty list. At most GOOD_NEIGHBOURS_CAP people."""
     if not path or not os.path.isfile(path):
         return []
     with open(path, encoding="utf-8") as fh:
@@ -1699,7 +1700,7 @@ def load_good_neighbours(path):
             "name": item.get("name") or str(item["username"]).lstrip("@"),
             "added": item.get("added") or "",
         })
-        if len(people) >= 20:
+        if len(people) >= GOOD_NEIGHBOURS_CAP:
             break
     return people
 
@@ -2910,6 +2911,36 @@ def main():
         canvas_path = os.path.join(args.out, f"report_{key}.canvas.tsx")
         model_path = os.path.join(args.out, f"report_{key}_page.json")
         report_page.write_page(page, canvas_path, model_path)
+        hub_info = None
+        picture_day_info = None
+        if key != "first":
+            import chat_hub
+            import picture_day_page
+            hub_model = chat_hub.build_hub_model(
+                activity, data, since, now, label, key, neighbours, zone, thanks["intent"])
+            hub_path = os.path.join(args.out, f"report_{key}_hub.json")
+            with open(hub_path, "w", encoding="utf-8") as fh:
+                json.dump(hub_model, fh, ensure_ascii=False, indent=2)
+                fh.write("\n")
+            hub_info = {
+                "model": hub_path,
+                "fallback_line": hub_model["fallback_line"],
+                "stats": hub_model["stats"],
+            }
+            if picture_path:
+                pd_model = picture_day_page.build_model(
+                    page, "asset:" + os.path.basename(picture_path))
+                pd_canvas = os.path.join(args.out, f"picture_day_{key}.canvas.tsx")
+                pd_model_path = os.path.join(args.out, f"picture_day_{key}_page.json")
+                report_page.write_page(pd_model, pd_canvas, pd_model_path)
+                picture_day_info = {
+                    "page_title": pd_model["title"],
+                    "page_canvas": pd_canvas,
+                    "page_model": pd_model_path,
+                    "picture": picture_path,
+                    "picture_asset": "asset:" + os.path.basename(picture_path),
+                    "picture_alt": report_page.PICTURE_ALT,
+                }
         if args.report_card and not args.no_image:
             render_report(
                 activity, png_path, cfg["handle"], since, now, label,
@@ -2952,6 +2983,10 @@ def main():
                 },
             ],
         }
+        if hub_info:
+            output[key]["hub"] = hub_info
+        if picture_day_info:
+            output[key]["picture_day_page"] = picture_day_info
         if key == "first":
             output[key]["trial"] = {
                 "posts": trial_ids or [],
