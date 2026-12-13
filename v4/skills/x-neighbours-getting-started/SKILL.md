@@ -54,7 +54,7 @@ flowchart TD
     migrateNeeded -->|yes| upgrade[[Upgrade, with the owner's yes]]
     migrateNeeded -->|no| noteSeen{Release note<br/>for this version seen?}
     noteSeen -->|no| update[[Update: release note]]
-    noteSeen -->|yes| catchUp[Quiet catch-up sync if stale]
+    noteSeen -->|yes| catchUp[Quiet catch-up sync only if last<br/>sync missing or 60 min or older]
     upgrade --> update
     orient --> home{{Home menu: greeting + choice card}}
     update --> home
@@ -69,7 +69,7 @@ flowchart TD
 2. **New owner** (no core settings file and no Orientation file): run [Orientation](../../features/new-neighbours-orientation/skills/x-neighbours-orientation/SKILL.md). It shows the greeting and the Home menu at once, sets up behind it, and runs [Skill Init](../../features/new-neighbours-skill-init/skills/x-neighbours-skill-init/SKILL.md) to tailor the functions.
 3. **Existing owner, files older than this version:** run [Upgrade](../../features/new-neighbours-upgrade/skills/x-neighbours-upgrade/SKILL.md) (draft; nothing changes without the owner's yes), then [Update](../../features/new-neighbours-update/skills/x-neighbours-update/SKILL.md).
 4. **Existing owner, release note not seen:** run Update (quick release note, then the Home menu).
-5. **Everyone else:** run the core catch-up sync quietly when the data is stale (it never blocks the menu), then greet and show the Home menu.
+5. **Everyone else:** read `posts.lastSyncTime` in `x-sync.yaml` first; run the core catch-up sync quietly only when it is missing or 60 minutes old or older (1-hour YAML cache, rule DATA-08: within 60 minutes, 0 X API calls and the stored YAML is used). It never blocks the menu. Then greet and show the Home menu.
 6. **Refresh Setup** (on the More… card), "refresh my setup" or a new niche: run Skill Init with trigger `owner`, then the Home menu.
 7. Every run ends with the [migrate](../x-neighbours-migrate/SKILL.md) check inside Orientation or Update.
 

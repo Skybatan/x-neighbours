@@ -13,7 +13,7 @@ The **24h Report** shows how the owner's posts did in their first 24 hours, on a
 - Only 24 hours (`neighbours/window: "day"`), by **post time**. No week or month 24h Report; for longer periods use Picture Day or Honor Roll.
 - Shown on a **Page with charts** with one view only: the neighbours stacked horizontal bar chart. There is **no By Post section** (no per-post chart, post table or per-post accordions) and **no neighbours table**.
 - **Removed:** the reminder about replies the owner has not answered.
-- No sync inside the report: the catch-up sync at the start of the conversation (or the routine run) keeps the data fresh.
+- **1-hour YAML cache (rule [DATA-08](../../../../rules/data.md#data-08-1-hour-local-yaml-cache-for-24-hour-data)).** Before anything else, read `posts.lastSyncTime` in `x-sync.yaml`. If it is **less than 60 minutes old**, the report makes **0 X API calls** (no mode A catch-up, even if the conversation-start catch-up did not run) and reads the stored YAML. Only if `posts.lastSyncTime` is missing or 60 minutes old or older, or the owner explicitly asks to force-refresh (`"refresh"`, `"force sync"`, `"pull fresh from X"`), ask the core skill for **one** mode A catch-up sync first; it stamps `posts.lastSyncTime` = now, so every later 24-hour function within the hour reads local YAML. The report itself never calls X.
 - Suggested twice a day: **morning** and **night** (`features[period-report].hours`, built-in 8:00 and 21:00 Toronto).
 
 ## The Page
@@ -42,8 +42,11 @@ How one 24h Report is built from stored data, and where its data comes from.
 
 ```mermaid
 flowchart TD
-    trigger([Owner picks 24h Report on the<br/>Home menu, or the morning/night routine]) --> catchUp[[Core catch-up sync,<br/>at conversation start]]
-    catchUp --> windowStep[Window: the 24 hours before now]
+    trigger([Owner picks 24h Report on the<br/>Home menu, or the morning/night routine]) --> fresh{posts.lastSyncTime<br/>less than 60 min old?}
+    fresh -->|yes, no explicit refresh| stored[(Use stored YAML:<br/>0 X API calls)]
+    fresh -->|missing or 60 min or older| catchUp[[Core mode A:<br/>one catch-up sync, stamp now]]
+    stored --> windowStep[Window: the 24 hours before now]
+    catchUp --> windowStep
     windowStep --> read[(Read XPosts day files<br/>of posts made in the window)]
     read --> any{Any posts?}
     any -->|no| noPosts[Say: no posts in the last 24 hours]
@@ -67,12 +70,15 @@ flowchart TD
 ## Steps
 1. **Parent.** Look up or create it.
 2. **Window.** `period-end` = now; `period-start` = 24 hours earlier. `slot` = `morning` before noon at a suggested hour, `night` after 18:00, otherwise `other`.
-3. **Freshness.** Do not call X. Read `posts.lastSyncTime` from `x-sync.yaml`. If it is older than an hour (the catch-up did not run or failed), say "numbers as of <time>" on the Page instead of syncing here.
+3. **Freshness (1-hour cache, DATA-08).** Read `posts.lastSyncTime` from `x-sync.yaml` **before** any X call.
+   - **Less than 60 minutes old** (and no explicit force-refresh from the owner): **do not call the X API and do not ask for a mode A catch-up sync**. Read the stored `XPosts` YAML directly, and add the subtle cached-data note to the chat summary (step 8).
+   - **Missing, or 60 minutes old or older** (or the owner explicitly asked to `refresh`, `force sync` or `pull fresh from X`): ask the core skill for **one** mode A catch-up sync, which stamps `posts.lastSyncTime` = now, then continue from the stored YAML. If that sync fails or hits a read limit, build the report from what is stored and say "numbers as of <time>" on the Page.
+   - The report building itself never calls X.
 4. **Posts.** Take every post whose `time` is inside the window, newest first. No post: say so in one line, write nothing, and name the menu functions that do not need new posts (Follower Audit, Find Following, Portal's Good Neighbours List).
 5. **Totals.** Sum `likedAccounts`, `repliedAccounts`, `repostedAccounts` and `quotedAccounts` over the window's posts for the totals strip. Not stored.
 6. **Neighbours.** Merge the four lists of every post by account id (skip the owner's id): per person, posts engaged and the four counts; total = their sum. Rank as above. Not stored.
 7. **Page.** Build the Page: totals strip, then the neighbours stacked horizontal bar chart (HTML/CSS rows or SVG, legend on top, each name label a link to `https://x.com/<username>`, total at the right end of each bar), then the Good Neighbours callout right below the chart, then optional folded per-neighbour details. No By Post section, no "By People" heading, no neighbours table.
-8. **Chat.** The Page link first, then one or two lines.
+8. **Chat.** The Page link first, then one or two lines. When the data came from the cached YAML inside the 1-hour window (DATA-08), add a subtle note, for example "Using data synced 14 min ago — say refresh to pull live."
 9. **Write** the request with `spec.posts[].postId` and `neighbours/count` = the number of posts, then append its name to `spec.periodReportRequests`.
 10. **Suggest times** the first time the owner asks outside a routine: "Want this every morning at 8 and night at 21?" Create the routines only on a yes, through the `routines` skill.
 11. **Menu at the bottom.** After the chat summary (and the time suggestion, when shown), without ending the turn, immediately show the tappable 5-button Home menu card (`SendQuestion`, the same 5 buttons, `allowCustom: true`) at the bottom of the chat with a warm next-step prompt that varies naturally (for example "What should we check next?", "Want to jump into something else?" or "Anything else on the block I can help with?"), so the owner never has to type "home" or ask for the menu ([features/README.md](../../../README.md#after-every-function)).
@@ -81,6 +87,6 @@ flowchart TD
 - 24 hours only, by post time. One view: the neighbours stacked bar chart, with no section heading. Never show a By Post section, a "By People" title, or the `# | Neighbour` table.
 - The chart is interactive HTML/CSS or SVG, never a `<canvas>` or image; every neighbour name label links to their X profile.
 - Never remind the owner about unanswered replies.
-- Never call X and never write core files. Nothing is totalled or ranked in a file.
+- Never call X while building the report and never write core files. Never trigger a mode A sync when `posts.lastSyncTime` is less than 60 minutes old, unless the owner explicitly asks to force-refresh (DATA-08). Nothing is totalled or ranked in a file.
 - The name of the feature is **24h Report**.
 - Any `SendQuestion` card this skill shows (questions, pickers, offers, confirmations) ends with a **Back to Main Menu** button as its last option; tapping it immediately shows the 5-button Home menu card ([features/README.md](../../../README.md#home-menu)).

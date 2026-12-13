@@ -63,3 +63,17 @@ On its first start, once X is connected and the owner's `@username` is known, a 
 - **Why:** people delete and recreate a bot to get a clean chat or recover from a glitch; their hand-picked list, follower history and stored posts should not be lost, and keeping them saves X reads.
 - **Applies to:** `x-neighbours-getting-started`, Orientation, and every skill that reads or writes data
 - **Status:** Active
+
+## DATA-08 1-hour local YAML cache for 24-hour data
+
+**1-hour 24h-data cache.** Before **any** function makes an X API call to load or refresh 24-hour posts or their engagement, **always read `posts.lastSyncTime` in `x-sync.yaml` first** (in the owner's data folder, rule DATA-07).
+
+- **Within 1 hour** (`now - posts.lastSyncTime` is less than 60 minutes): do **NOT** call the X API at all. Skip the mode A catch-up sync completely and read directly from the saved local `XPosts` YAML (`neighbours/data: "stored"`). This applies to **every** 24-hour loader: **24h Report**, **Portal**, **Picture Day**, **Honor Roll**, **Orientation**, getting-started, the conversation-start catch-up, and `x-neighbours-core` mode A itself.
+- **First call when `posts.lastSyncTime` is missing or 60 minutes old or older:** only that first call hits the X API (core mode A catch-up sync) and immediately sets `posts.lastSyncTime` to now in `x-sync.yaml`, so every later 24-hour function tapped within the next hour runs in about a second from local YAML with **0 X API calls**.
+- **Explicit override only:** bypass the 1-hour cache only if the owner explicitly asks to force-refresh the data right now, for example `"refresh"`, `"force sync"` or `"pull fresh from X"`. **Refresh Setup** on the More… card tunes the settings with Skill Init and is **not** a force-refresh of the 24-hour data.
+- **Fast feedback in chat:** when a 24-hour function uses the cached YAML inside the 1-hour window, mention it subtly in the 1–2 line chat summary, for example "Using data synced 14 min ago — say refresh to pull live."
+- **Not covered:** Picture Day's one batched `get_users_by_ids` call (only when it draws the collage, for live profile picture URLs) is not a posts or engagement sync. The followers sync (mode E) keeps its own 24-hour limit. A history load (mode F) still needs the owner's yes (DATA-05).
+
+- **Why:** repeated 24-hour loads were slow; within an hour the stored YAML is fresh enough, so only the first load calls X and the rest are fast and free.
+- **Applies to:** `x-neighbours-core` (mode A and the callers of mode C), 24h Report, Portal, Picture Day, Honor Roll, Orientation, getting-started
+- **Status:** Active

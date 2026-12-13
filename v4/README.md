@@ -4,7 +4,7 @@ A draft of the next X Neighbours bot, developed and tested here before release. 
 
 ## Overview
 
-The bot helps an X creator keep track of the people who engage with their posts and find people worth following. One **core** keeps all the data: the owner's **posts** with who replied, quoted, liked and reposted in each post's first 24 hours, the owner's **followers and following**, the hand-picked **Good Neighbours list**, and the owner's settings. It syncs once a day, plus a catch-up when the bot is opened. Reports read the stored data and never call X, so they are fast and cheap. Older history is loaded only when the owner agrees, preferably at night.
+The bot helps an X creator keep track of the people who engage with their posts and find people worth following. One **core** keeps all the data: the owner's **posts** with who replied, quoted, liked and reposted in each post's first 24 hours, the owner's **followers and following**, the hand-picked **Good Neighbours list**, and the owner's settings. It syncs once a day, plus a catch-up when the bot is opened, and within an hour of the last sync every 24-hour function reads the stored YAML with no X call (the 1-hour cache, rule DATA-08). Reports read the stored data and never call X, so they are fast and cheap. Older history is loaded only when the owner agrees, preferably at night.
 
 It stays **read-only on X**: it never posts, follows, likes, reposts or sends a DM, and never signs in to x.com. It drafts posts; the owner posts them. The avatar is `logo-female.png`, the non-spinning (still) smiling house from the public repo, our own drawing and never the official X logo.
 

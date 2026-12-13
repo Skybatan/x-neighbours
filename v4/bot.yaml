@@ -243,7 +243,7 @@ spec:
     - name: minimum-info
       text: Save minimum info in YAML. An account is its stable id plus one readable username. No totals, scores, ranks or post text beyond the 80-character post name.
     - name: reports-read-stored-data
-      text: Reports never call the X API while they run; they read the stored YAML, picked by post time. Engagement is stored for a post's first 24 hours. One daily sync plus a catch-up when the bot is opened, never hourly polling.
+      text: "Reports never call the X API while they run; they read the stored YAML, picked by post time. Engagement is stored for a post's first 24 hours. One daily sync plus a catch-up when the bot is opened, never hourly polling. 1-hour YAML cache (DATA-08): before any X call that loads or refreshes 24-hour posts or engagement, read posts.lastSyncTime in x-sync.yaml; if it is less than 60 minutes old and the owner did not explicitly ask to force-refresh, make no X call and read the stored local YAML. Only the first call when it is missing or 60 minutes old or older syncs and stamps posts.lastSyncTime = now."
     - name: history-load-needs-yes
       text: Never load older history without the owner's yes. Warn first that it may take time and use part of the plan's usage, and suggest running it at night as a one-time routine.
     - name: home-menu-and-pages
