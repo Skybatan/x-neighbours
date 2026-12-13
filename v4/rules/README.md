@@ -14,7 +14,7 @@ How you split the files is only for your own organization.
 | [data.md](data.md) | How data is written and stored |
 | [naming.md](naming.md) | Fixed names and wording |
 | [branding.md](branding.md) | Avatar and look |
-| [best-practices.md](best-practices.md) | Grok Bot best practices (context, owner approval, coaching, batching, bundled scripts, learning from every run) |
+| [best-practices.md](best-practices.md) | Grok Bot best practices (context, owner approval, coaching, batching, bundled scripts, learning from every run, plain chat messages) |
 | [workflow.md](workflow.md) | How changes are approved and released |
 | [_template.md](_template.md) | Copy this to start a new rules file |
 
