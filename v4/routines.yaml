@@ -23,12 +23,12 @@ spec:
       cron: "0 8 * * *"
       skill: x-neighbours-period-report
       writes: features/new-neighbours-period-report/data
-      prompt: Run the x-neighbours-period-report skill for the last 24 hours (slot morning), after the usual catch-up sync. Build the 24h Report Page (totals strip, then the neighbours stacked bar chart with linked name labels) and give the owner one or two lines plus the Page link. No X calls in the report.
+      prompt: Run the x-neighbours-period-report skill for the last 24 hours (slot morning), after the usual catch-up sync, which runs only if `posts.lastSyncTime` is missing or 60 minutes old or older (1-hour YAML cache, DATA-08); otherwise use the stored YAML with 0 X API calls. Build the 24h Report Page (totals strip, then the neighbours stacked bar chart with linked name labels) and give the owner one or two lines plus the Page link. No X calls in the report.
     - name: night-period-report
       cron: "0 21 * * *"
       skill: x-neighbours-period-report
       writes: features/new-neighbours-period-report/data
-      prompt: Run the x-neighbours-period-report skill for the last 24 hours (slot night), after the usual catch-up sync. Build the 24h Report Page (totals strip, then the neighbours stacked bar chart with linked name labels) and give the owner one or two lines plus the Page link. No X calls in the report.
+      prompt: Run the x-neighbours-period-report skill for the last 24 hours (slot night), after the usual catch-up sync, which runs only if `posts.lastSyncTime` is missing or 60 minutes old or older (1-hour YAML cache, DATA-08); otherwise use the stored YAML with 0 X API calls. Build the 24h Report Page (totals strip, then the neighbours stacked bar chart with linked name labels) and give the owner one or two lines plus the Page link. No X calls in the report.
     - name: weekly-audit
       cron: "0 10 * * 0"
       skill: x-neighbours-audit

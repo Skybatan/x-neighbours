@@ -20,7 +20,7 @@ flowchart TD
     known -->|no| orient[[Orientation]]
     known -->|yes| newer{Newer version than<br/>the last release note seen?}
     newer -->|yes| update[[Update:<br/>quick release note]]
-    newer -->|no| catchUp[Quiet catch-up sync if stale]
+    newer -->|no| catchUp[Quiet catch-up sync only if<br/>posts.lastSyncTime missing or 60 min or older]
     orient --> home{{Home menu:<br/>greeting + List, wait}}
     orient --> seed[Core modes A and E:<br/>seed posts and followers]
     seed --> init[[Skill Init: profile + 50-100 posts]]
@@ -38,11 +38,11 @@ flowchart TD
 
 ## 1. Daily sync and catch-up (posts and followers)
 
-One daily sync (the `daily-sync` routine at `sync.hour`) plus a catch-up when a conversation starts and the last sync is older than an hour. Never hourly polling. Engagement is pulled only for posts younger than 24 hours, plus one final pull when a post turns 24 hours old (the 24-hour rule).
+One daily sync (the `daily-sync` routine at `sync.hour`) plus a catch-up when a conversation starts, **only if `posts.lastSyncTime` is missing or 60 minutes old or older**. Never hourly polling. **1-hour YAML cache (rule [DATA-08](../../rules/data.md#data-08-1-hour-local-yaml-cache-for-24-hour-data)):** before any X call that loads or refreshes 24-hour posts or engagement, read `posts.lastSyncTime` first. If it is less than 60 minutes old and the owner did not explicitly ask to force-refresh, skip mode A completely (0 X API calls) and every 24-hour loader (24h Report, Portal, Picture Day, Honor Roll, Orientation) reads the stored local YAML. Only the first call when it is missing or 60 minutes old or older runs mode A and stamps `posts.lastSyncTime` = now, so later functions within the hour run from YAML. Engagement is pulled only for posts younger than 24 hours, plus one final pull when a post turns 24 hours old (the 24-hour rule).
 
 ```mermaid
 flowchart TD
-    trigger([Daily routine or<br/>conversation start]) --> stale{Last sync older<br/>than the limit?}
+    trigger([Daily routine or<br/>conversation start]) --> stale{posts.lastSyncTime missing or<br/>60 min or older, or explicit refresh?}
     stale -->|no| done([Use stored data])
     stale -->|yes| followersSync[Mode E: page followers<br/>and following]
     followersSync --> diff[Add new ids with firstSeenDate,<br/>mark leftDate on unfollows]
@@ -77,7 +77,7 @@ flowchart TD
 
 ## 3. Reports read stored YAML only
 
-Reports never call X. They pick posts by **post time** and read each post's stored engagement. The 24h Report builds its neighbours chart straight from the day files; Portal reads stored YAML only too: v4 shows `Display Name (@handle) ↗` from the stored optional `name` and loads no profile pictures.
+Reports never call X. They pick posts by **post time** and read each post's stored engagement. Within 60 minutes of `posts.lastSyncTime` they (and any catch-up they might ask for) use the cached YAML with 0 X API calls (DATA-08). The 24h Report builds its neighbours chart straight from the day files; Portal reads stored YAML only too: v4 shows `Display Name (@handle) ↗` from the stored optional `name` and loads no profile pictures.
 
 ```mermaid
 flowchart LR

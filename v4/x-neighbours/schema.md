@@ -145,7 +145,7 @@ No totals, scores or ranks are stored.
 | `ratioBand.maxRatio` | number | 3 | an account that follows more than it is followed is fine up to this ratio |
 | `sync.days` | number | 7 | how far back mode A looks for new posts when nothing newer is stored (how far, not how often) |
 | `sync.hour` | number | 6 | the Toronto hour of the one daily sync (posts and followers) |
-| `sync.catchUpOnOpen` | boolean | true | run a catch-up sync when a conversation starts and the last sync is older than an hour. Never hourly polling |
+| `sync.catchUpOnOpen` | boolean | true | run a catch-up sync when a conversation starts, only if `posts.lastSyncTime` is missing or 60 minutes old or older (the 1-hour YAML cache, rule DATA-08). Never hourly polling |
 | `sync.engagementHours` | number | 24 | engagement is pulled only while a post is younger than this (the 24-hour rule) |
 | `sync.followers` | boolean | true | include the followers sync (mode E) in the daily sync |
 | `history.days` | number | 90 | how far back a history load reaches, when the owner agrees to one |

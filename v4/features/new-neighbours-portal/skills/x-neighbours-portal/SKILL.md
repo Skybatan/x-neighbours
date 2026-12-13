@@ -47,20 +47,20 @@ flowchart TD
 - **Order of writes:** the request first, then its name in the parent. Never overwrite a request file.
 
 ## Steps
-1. **Parent.** Look up or create it.
+1. **Parent.** Look up or create it. **1-hour cache (DATA-08):** read `posts.lastSyncTime` in `x-sync.yaml`. If it is **less than 60 minutes old**, Portal makes **0 X API calls** and reads the stored YAML only. Only if it is missing or 60 minutes old or older (or the owner explicitly asks to force-refresh, for example `refresh`), ask the core skill for **one** mode A catch-up sync first (it stamps `posts.lastSyncTime` = now). Portal itself never calls X.
 2. **Window.** The 24 hours before now (`period-start`, `period-end`), by post time.
 3. **Last 24h Neighbours (section 2, bottom).** Call the core summary step for the window with `count` = `features[portal].count` (built-in 20). Stored YAML only; never invent people.
 4. **Good Neighbours List (section 1, top).** Read the Good Neighbours list.
 5. **Names (stored only).** Take each person's display name from the stored optional `name`: the Good Neighbours List from `x-neighbours.yaml`; Last 24h Neighbours from the stored `name` on the `XPosts` engagement accounts (or from the Good Neighbours list entry with the same id, if that has one). No display name stored: show `@handle ↗`. Never call X for a name or a picture.
 6. **Page.** Build the Page as above, with the Good Neighbours List first (on top) and Last 24h Neighbours second (at the bottom), including the Good Neighbours List callout under its heading (empty or populated). Links are `https://x.com/<username>` and open in a new tab. One link per person, nothing else.
-7. **Chat.** The Page link first, then one or two lines (`"Open [Portal](<url>) — 42 on your Good Neighbours List and 12 neighbours from the last 24 hours"`), then right away the menu card at the bottom (step 9).
+7. **Chat.** The Page link first, then one or two lines (`"Open [Portal](<url>) — 42 on your Good Neighbours List and 12 neighbours from the last 24 hours"`), plus a subtle note when the data came from the cached YAML inside the 1-hour window (for example "Using data synced 14 min ago — say refresh to pull live."), then right away the menu card at the bottom (step 9).
 8. **Write** the request with `spec.accounts` (`id`, `username`), the Last 24h Neighbours in Page order, and `neighbours/count` = their number; append its name to `spec.portalRequests`. Write nothing when Last 24h Neighbours is empty.
 9. **Menu at the bottom.** After the chat summary, without ending the turn, immediately show the tappable 5-button Home menu card (`SendQuestion`, the same 5 buttons, `allowCustom: true`) at the bottom of the chat with a warm next-step prompt that varies naturally (for example "What should we check next?", "Want to jump into something else?" or "Anything else on the block I can help with?"), so the owner never has to type "home" or ask for the menu ([features/README.md](../../../README.md#after-every-function)).
 
 ## Rules
 - Page order: **Good Neighbours List on top, Last 24h Neighbours at the bottom** (the 24h Report already shows the last 24h neighbours with clickable links).
 - Links only, one `Display Name (@handle) ↗` per person (or `@handle ↗`). No profile pictures, post text, summaries, scores or counts on the Page.
-- Zero live X API calls at runtime (DATA-06).
+- Zero live X API calls at runtime (DATA-06). The 1-hour cache (DATA-08) applies: when `posts.lastSyncTime` is less than 60 minutes old, never trigger a sync.
 - No profile picture URL, display name copy, latest post or score is stored in the Portal files.
 - Never add anyone to the Good Neighbours list from here; the owner asks the core skill (mode B).
 - Do not post, like, follow or DM. The name of the feature is **Portal**.
