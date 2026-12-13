@@ -54,6 +54,7 @@ The four feature names 24h Report, Portal, Picture Day and Honor Roll are fixed.
 Each function shows its content on **its own Page** (Canvas):
 - The Page has the function's title and the full, interactive view (charts, tables, picture tiles, the draft post).
 - In chat the bot answers in **one or two lines plus the Page link**, never the whole report as chat text.
+- Status and progress lines in chat are **one short, plain sentence** in everyday words, the same words in every function (rule GB-07 in [rules/best-practices.md](../rules/best-practices.md#gb-07-plain-consistent-chat-messages)): "Loading your recent saved data…", "Using recent saved data — say refresh for a fresh pull.", "Pulling fresh data from X…". Never mention caches, YAML, files, modes, API calls or old sync times.
 - The Page stays clean: no back-link and no "say home" style navigation hint. The owner moves on with the menu card at the bottom of the chat.
 - When the runtime cannot make a Page, the same content goes in one chat message, and the Home menu card follows at the bottom.
 

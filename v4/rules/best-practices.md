@@ -51,3 +51,11 @@ Each function keeps a minimal request log. Later runs read those logs to skip re
 - **Why:** the bot should get better with every use without storing anything that can be looked up again.
 - **Applies to:** all skills that write request logs
 - **Status:** Active
+
+## GB-07 Plain, consistent chat messages
+
+Every chat status, progress or result line the owner sees is **one short, plain sentence** in everyday words, and the same situation always uses the same words in every function. Never mention internal details in chat: never "sync cache", "60-minute cache", "YAML", `x-sync`, "mode A" or other mode names, "API calls", file names, commit ids, or the exact time of an older sync. Use these phrases: reading recent saved data, "Loading your recent saved data…"; the quiet note afterwards, "Using recent saved data — say refresh for a fresh pull."; getting new data from X, "Pulling fresh data from X…". The internal rules and schemas stay precise for the bot.
+
+- **Why:** the owner asked for simple, consistent messages ("dont too tech"); technical status lines like "Checking your sync cache… your last sync was last night at 11:13 PM EST (over 60 minutes ago)" are too detailed.
+- **Applies to:** all skills, every chat status and progress message
+- **Status:** Active

@@ -172,7 +172,7 @@ Defaults come from the owner's [settings](../../../../x-neighbours/data/x-neighb
    - If still short, show what was found. Say how many and which step limited it (from the funnel). Do not lower the hard drops in step 3.
 
 ## Output and write
-- Reply in chat first: numbered links `[Name (@handle)](https://x.com/handle)`, the tier, the stance with a short reason (for example "fan: praises FSD", "neutral: mostly news"), keyword hit count and a sample post link; mark repeats; mark `engaged_me`. Do not list dropped critics unless the owner asks.
+- Reply in chat first: numbered links `[Name (@handle)](https://x.com/handle)`, the tier, the stance with a short reason (for example "fan: praises FSD", "neutral: mostly news"), keyword hit count and a sample post link; mark repeats; mark `engaged_me`. Do not list dropped critics unless the owner asks. While searching, and in the result lines, keep chat plain and short (GB-07), for example "Looking for new neighbours on X…"; no internal tool, mode or file names.
 - **Funnel**, one line: pool authors from searches / after connections and skip-list / after hard drops / Tier A / Tier B / Tier C / shown. Also reads used.
   - **Qualified** = Tier A + Tier B + Tier C. Tier C counts as qualified; say how many qualified.
   - **Shown** = the accounts actually sent to the owner in this reply (the number in `neighbours/count`). Qualified minus shown = spares.

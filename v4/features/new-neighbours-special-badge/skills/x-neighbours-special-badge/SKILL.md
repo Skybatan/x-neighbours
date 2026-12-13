@@ -56,7 +56,7 @@ flowchart TD
    - **Profile picture.** Take the neighbour's live `profile_image_url` from the lookup in step 2 (ask for `user.fields=profile_image_url` there, so no extra X call), or download it to a local file.
    - **Write the input file** `<data-root>/reports/special-badge-<yyyy-mm-dd-hh-mm-ss>.json` (a generated export, safe to delete, never listed in the YAML): `{"owner": {"username": "<owner>"}, "neighbour": {"username": "<handle>", "name": "<display name>", "avatar": "<profile_image_url or path>"}}`. Leave out `title` (the default is "My Special X Neighbour"); set it only if the owner asks for different title words.
    - **Run it:** `python3 scripts/render_special_badge.py --input <that json> --output <data-root>/reports/special-badge-<time>.png`. It prints `wrote <png>`. A missing or failed avatar becomes a clean initials circle; without a display name the @handle becomes the big line. If Python or Pillow cannot run at all, say so in one line and offer to retry; never substitute another style.
-   - Show the picture in chat and on the Page, and offer changes (title words, name spelling, one redo).
+   - Show the picture in chat and on the Page, and offer changes (title words, name spelling, one redo). Any status line is one short plain sentence, for example "Drawing your badge…" (GB-07), never a command or file path.
 
 ## The badge picture
 
