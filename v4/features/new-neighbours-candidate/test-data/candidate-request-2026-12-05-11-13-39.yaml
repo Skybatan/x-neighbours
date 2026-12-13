@@ -1,0 +1,31 @@
+apiVersion: neighbours.sky/v1
+kind: CandidateRequest
+metadata:
+  name: candidate-request-2026-12-05-11-13-39
+  labels:
+    neighbours/keyword: "tesla"
+    neighbours/count: "10"
+    neighbours/time: "2026-12-05-11-13-39"
+    neighbours/stage: "alpha"
+spec:
+  accounts:
+    - id: "39751232"
+      username: teslainvest_01
+    - id: "2011123527064465409"
+      username: DiplomaticTake
+    - id: "2064946600389312512"
+      username: KeaKeaFlight
+    - id: "1853954664796205056"
+      username: Dgillberry_
+    - id: "1456842696207765505"
+      username: gergman91
+    - id: "1785197993936945152"
+      username: xiongmao_ai
+    - id: "2095946293034266624"
+      username: iCleanAI
+    - id: "1666064531817209856"
+      username: tonybarber68390
+    - id: "2974350016"
+      username: ibhereb_greg
+    - id: "1309490345068113920"
+      username: SantoroSystems

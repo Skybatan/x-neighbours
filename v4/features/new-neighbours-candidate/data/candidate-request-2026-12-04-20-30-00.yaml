@@ -1,0 +1,16 @@
+apiVersion: neighbours.sky/v1
+kind: CandidateRequest
+metadata:
+  name: candidate-request-2026-12-04-20-30-00
+  labels:
+    neighbours/keyword: "tesla"
+    neighbours/count: "3"
+    neighbours/time: "2026-12-04-20-30-00"
+spec:
+  accounts:
+    - id: "1853954664796205056"
+      username: Dgillberry_
+    - id: "1456842696207765505"
+      username: gergman91
+    - id: "1785197993936945152"
+      username: xiongmao_ai

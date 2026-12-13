@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursPortal
+metadata:
+  name: neighbours-portal
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-01-09-15-00"
+spec:
+  portalRequests:
+    - portal-request-2026-12-01-09-15-00
+    - portal-request-2026-12-04-09-15-00

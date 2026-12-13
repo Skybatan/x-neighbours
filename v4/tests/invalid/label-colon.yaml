@@ -1,0 +1,9 @@
+# expect: E3
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: label-colon
+  labels:
+    neighbours/time: "2026-12-01 09:00:00"
+spec:
+  routines: []

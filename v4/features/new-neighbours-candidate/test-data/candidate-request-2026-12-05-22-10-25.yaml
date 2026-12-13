@@ -1,0 +1,30 @@
+apiVersion: neighbours.sky/v1
+kind: CandidateRequest
+metadata:
+  name: candidate-request-2026-12-05-22-10-25
+  labels:
+    neighbours/keyword: "tesla"
+    neighbours/count: "10"
+    neighbours/time: "2026-12-05-22-10-25"
+spec:
+  accounts:
+    - id: "1579141932885807104"
+      username: TickerDUBS
+    - id: "2071871914533068800"
+      username: swordBluesy
+    - id: "2114022393031385088"
+      username: ChinaBuiltX
+    - id: "2081985252902252544"
+      username: Khalidqckc
+    - id: "9433242"
+      username: iriszio
+    - id: "1180217006253121541"
+      username: TeslaLondon
+    - id: "1503477215861919750"
+      username: TonyBroome81
+    - id: "1361039252226678784"
+      username: TeslaIsTheWay
+    - id: "2098621785281613824"
+      username: PleiBook
+    - id: "579315942"
+      username: KathrynJane805

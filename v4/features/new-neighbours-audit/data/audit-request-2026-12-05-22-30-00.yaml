@@ -1,0 +1,26 @@
+apiVersion: neighbours.sky/v1
+kind: AuditRequest
+metadata:
+  name: audit-request-2026-12-05-22-30-00
+  labels:
+    neighbours/count: "5"
+    neighbours/time: "2026-12-05-22-30-00"
+spec:
+  followBackAccounts:
+    - id: "1000000000000000001"
+      username: example_follower_1
+      name: Example Follower One
+      reason: Active creator who posts about Tesla daily and replied yesterday
+    - id: "1000000000000000002"
+      username: example_follower_2
+      reason: Posts about FSD, replied to your posts 3 times this week
+    - id: "1000000000000000003"
+      username: example_follower_3
+      reason: Active daily on Model Y topics, posts and replies this week
+  notFollowBackAccounts:
+    - id: "1000000000000000004"
+      username: example_follower_4
+      reason: No post or reply in the last 7 days
+    - id: "1000000000000000005"
+      username: example_follower_5
+      reason: 40 posts but 900 followers

@@ -1,0 +1,13 @@
+apiVersion: neighbours.sky/v1
+kind: SpecialBadgeRequest
+metadata:
+  name: special-badge-request-2026-12-08-20-00-00
+  labels:
+    neighbours/count: "1"
+    neighbours/time: "2026-12-08-20-00-00"
+spec:
+  badge: "First Neighbour"
+  accounts:
+    - id: "1000000000000000001"
+      username: example_neighbour_1
+      name: Example Neighbour One

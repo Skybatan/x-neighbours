@@ -1,0 +1,254 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursBot
+metadata:
+  name: bot
+  annotations:
+    description: Manifest of the new X Neighbours design. A draft in the v4 sandbox; the released bot is v3.0 in the public repo.
+    versionNote: spec.version is the design target. The published VERSION of the public repo is written by its Monday release workflow (conventions/releases.md) and is not edited by hand.
+spec:
+  displayName: X Neighbours
+  version: "4.0.0-alpha.4"
+  dataApiVersion: neighbours.sky/v1
+  description: Helps an X creator keep track of the people who engage with their posts and find new peers to follow. Core data (the owner's posts with their first-24-hour engagement, the owner's followers and following, the Good Neighbours list and the settings) is kept by one core skill and synced once a day; reports read it without calling X, and every feature keeps only a log of its own runs.
+  sourceRepo: https://github.com/Skybatan/x-neighbours
+  avatar:
+    url: https://raw.githubusercontent.com/Skybatan/x-neighbours/main/assets/brand/logo-female.png
+    note: The bot avatar is logo-female.png, the non-spinning (still) back of the smiling house, round eyes with lashes, amber X on its sign. It is our own drawing and never the official X logo.
+  connectors:
+    - name: X
+      required: true
+      access: ReadOnly
+  entryPoint:
+    skill: x-neighbours-getting-started
+    path: skills/x-neighbours-getting-started/SKILL.md
+  migration:
+    skill: x-neighbours-migrate
+    path: skills/x-neighbours-migrate/SKILL.md
+  settings:
+    kind: XNeighboursSettings
+    path: x-neighbours/data/x-neighbours-settings.yaml
+  routines:
+    path: routines.yaml
+  tests:
+    path: tests/README.md
+  dataRoot:
+    path: "/workspace/x-neighbours-data/<x-username>/"
+    backupPath: "/workspace/x-neighbours-data/<x-username>-backup-<yyyy-mm-dd-hh-mm-ss>/"
+    layout: "x-neighbours/data/ and features/<feature>/data/, the same layout as this folder"
+    note: User-level folder outside any single bot instance, keyed by the owner's lowercased X username, so deleting and recreating the bot keeps the history. See rule DATA-07 in rules/data.md.
+  home:
+    path: features/README.md
+    layout: choice-card
+    greeting:
+      addressBy: X account name (@handle), never the real name or display name
+      tone: warm, relaxed and light; vary the second line, never "What would you like to open?"
+      morning: "5:00-11:59 Good morning, @handle! Ready to check in on the neighbourhood?"
+      afternoon: "12:00-17:59 Good afternoon, @handle! What's happening on the block today?"
+      evening: "18:00-4:59 Good evening, @handle! Winding down — want a quick peek at today's crowd?"
+      neighboursIntro: "On the first open of a conversation, add one short warm line that explains the X Neighbours idea after the greeting, for example: Good evening, @SkyXFunNext! X Neighbours keeps track of the people who show up for your posts — your neighbours on the block. Later openings stay light and varied but keep the neighbourhood feel. Button descriptions mention neighbours; the fixed names 24h Report, Portal, Picture Day and Honor Roll never change."
+    menu:
+      tool: SendQuestion
+      numbered: false
+      allowCustom: true
+      buttons:
+        - label: 24h Report — Likes, replies & top neighbours
+          style: primary
+          opens: x-neighbours-period-report
+        - label: Portal — Quick links to say hi to your neighbours
+          opens: x-neighbours-portal
+        - label: Picture Day — Group thank-you collage of your neighbours
+          opens: x-neighbours-picture-day
+        - label: Find Following — Good neighbours candidates in your niche
+          opens: x-keyword-neighbour-finder
+        - label: More… — Good Neighbours, Follower Audit, Ghost Neighbours, Honor Roll, Special Badge, Setup & Feedback
+          opens: more
+      more:
+        allowCustom: true
+        buttons:
+          - label: Good Neighbours — View, add or remove your list
+            opens: x-neighbours-core
+          - label: Follower Audit — Followers worth following back as neighbours
+            opens: x-neighbours-audit
+          - label: Ghost Neighbours — Accounts you follow who don't follow back
+            opens: x-neighbours-ghost
+          - label: Honor Roll — Public shout-out for your top neighbours
+            opens: x-neighbours-honor-roll
+          - label: Special Badge — Custom award image for one neighbour
+            opens: x-neighbours-special-badge
+          - label: Refresh Setup — Tune the bot to your profile again
+            opens: x-neighbours-skill-init
+          - label: Feedback — Share an idea or bug report
+            opens: x-neighbours-feedback
+          - label: Back to Main Menu
+            opens: home
+      subMenuBackButton:
+        label: Back to Main Menu
+        position: last
+        appliesTo: every SendQuestion card that is not the main 5-button Home menu (More… card, Picture Day period picker, Honor Roll, Special Badge, Find Following, the Good Neighbours manager, history-load and Skill Init prompts, and any other question card)
+        onTap: immediately show the 5-button Home menu card
+    afterFunction:
+      menuAtBottom: true
+      prompt: warm next-step prompt that varies naturally, never the time-of-day greeting and never a "say home" hint
+      examples:
+        - "What should we check next?"
+        - "Want to jump into something else?"
+        - "Anything else on the block I can help with?"
+    pagePerFunction: true
+    pageBackLink: false
+  core:
+    name: core
+    folder: x-neighbours
+    skill: x-neighbours-core
+    skillPath: x-neighbours/skills/x-neighbours-core/SKILL.md
+    schema: x-neighbours/schema.md
+    dataFlow: x-neighbours/workflow/data-flow.md
+    writes: x-neighbours/data
+    kinds:
+      - XPosts
+      - XFollowers
+      - XSync
+      - XNeighbours
+      - XNeighboursSettings
+  functions:
+    - name: Orientation
+      audience: new-owner
+      folder: features/new-neighbours-orientation
+      skill: x-neighbours-orientation
+      skillPath: features/new-neighbours-orientation/skills/x-neighbours-orientation/SKILL.md
+      schema: features/new-neighbours-orientation/schema.md
+      kinds:
+        - XNeighboursOrientation
+    - name: Skill Init
+      audience: every-owner
+      folder: features/new-neighbours-skill-init
+      skill: x-neighbours-skill-init
+      skillPath: features/new-neighbours-skill-init/skills/x-neighbours-skill-init/SKILL.md
+      schema: features/new-neighbours-skill-init/schema.md
+      kinds:
+        - XNeighboursSkillInit
+        - SkillInitRequest
+    - name: Update
+      audience: existing-owner
+      folder: features/new-neighbours-update
+      skill: x-neighbours-update
+      skillPath: features/new-neighbours-update/skills/x-neighbours-update/SKILL.md
+      schema: features/new-neighbours-update/schema.md
+      kinds:
+        - XNeighboursUpdate
+    - name: 24h Report
+      fixedName: true
+      mainFunction: true
+      folder: features/new-neighbours-period-report
+      skill: x-neighbours-period-report
+      skillPath: features/new-neighbours-period-report/skills/x-neighbours-period-report/SKILL.md
+      schema: features/new-neighbours-period-report/schema.md
+      kinds:
+        - XNeighboursPeriodReport
+        - PeriodReportRequest
+    - name: Portal
+      fixedName: true
+      mainFunction: true
+      folder: features/new-neighbours-portal
+      skill: x-neighbours-portal
+      skillPath: features/new-neighbours-portal/skills/x-neighbours-portal/SKILL.md
+      schema: features/new-neighbours-portal/schema.md
+      kinds:
+        - XNeighboursPortal
+        - PortalRequest
+    - name: Picture Day
+      fixedName: true
+      mainFunction: true
+      folder: features/new-neighbours-picture-day
+      skill: x-neighbours-picture-day
+      skillPath: features/new-neighbours-picture-day/skills/x-neighbours-picture-day/SKILL.md
+      schema: features/new-neighbours-picture-day/schema.md
+      scripts:
+        - features/new-neighbours-picture-day/scripts/render_picture_day.py
+      kinds:
+        - XNeighboursPictureDay
+        - PictureDayRequest
+    - name: Honor Roll
+      fixedName: true
+      mainFunction: true
+      folder: features/new-neighbours-honor-roll
+      skill: x-neighbours-honor-roll
+      skillPath: features/new-neighbours-honor-roll/skills/x-neighbours-honor-roll/SKILL.md
+      schema: features/new-neighbours-honor-roll/schema.md
+      kinds:
+        - XNeighboursHonorRoll
+        - HonorRollRequest
+    - name: Follower Audit
+      mainFunction: true
+      folder: features/new-neighbours-audit
+      skill: x-neighbours-audit
+      skillPath: features/new-neighbours-audit/skills/x-neighbours-audit/SKILL.md
+      schema: features/new-neighbours-audit/schema.md
+      kinds:
+        - XNeighboursAudit
+        - AuditRequest
+    - name: Ghost Neighbours
+      mainFunction: true
+      folder: features/new-neighbours-ghost
+      skill: x-neighbours-ghost
+      skillPath: features/new-neighbours-ghost/skills/x-neighbours-ghost/SKILL.md
+      schema: features/new-neighbours-ghost/schema.md
+      kinds:
+        - XNeighboursGhost
+        - GhostRequest
+    - name: Find Following
+      mainFunction: true
+      folder: features/new-neighbours-candidate
+      skill: x-keyword-neighbour-finder
+      skillPath: features/new-neighbours-candidate/skills/x-keyword-neighbour-finder/SKILL.md
+      schema: features/new-neighbours-candidate/schema.md
+      kinds:
+        - XNeighboursCandidate
+        - CandidateRequest
+    - name: Special Badge
+      mainFunction: true
+      folder: features/new-neighbours-special-badge
+      skill: x-neighbours-special-badge
+      skillPath: features/new-neighbours-special-badge/skills/x-neighbours-special-badge/SKILL.md
+      schema: features/new-neighbours-special-badge/schema.md
+      scripts:
+        - features/new-neighbours-special-badge/scripts/render_special_badge.py
+      kinds:
+        - XNeighboursSpecialBadge
+        - SpecialBadgeRequest
+    - name: Upgrade
+      folder: features/new-neighbours-upgrade
+      skill: x-neighbours-upgrade
+      skillPath: features/new-neighbours-upgrade/skills/x-neighbours-upgrade/SKILL.md
+      schema: features/new-neighbours-upgrade/schema.md
+      kinds:
+        - XNeighboursUpgrade
+        - UpgradeRequest
+    - name: Feedback
+      folder: features/new-neighbours-feedback
+      skill: x-neighbours-feedback
+      skillPath: features/new-neighbours-feedback/skills/x-neighbours-feedback/SKILL.md
+      schema: features/new-neighbours-feedback/schema.md
+      kinds:
+        - XNeighboursFeedback
+        - FeedbackRequest
+  rules:
+    - name: read-only-on-x
+      text: Read-only on X. Never post, reply, follow, like, repost or send a DM, and never sign in to x.com. The bot drafts posts (Honor Roll, Picture Day, Special Badge) and the owner posts them; Portal only links to profiles, and the owner greets people on X. Test bots are read-only too.
+    - name: single-writer-core
+      text: Only the x-neighbours-core skill writes x-neighbours/data (XPosts, XFollowers, XSync, XNeighbours, XNeighboursSettings). Feature skills read it and write only their own folder's data. Bot-level skills ask the core skill to write.
+    - name: fixed-feature-names
+      text: The four feature names are fixed and never renamed or reworded. 24h Report, Portal, Picture Day, Honor Roll.
+    - name: no-official-x-logo
+      text: The avatar and every picture the bot makes must not use the official X logo.
+    - name: minimum-info
+      text: Save minimum info in YAML. An account is its stable id plus one readable username. No totals, scores, ranks or post text beyond the 80-character post name.
+    - name: reports-read-stored-data
+      text: Reports never call the X API while they run; they read the stored YAML, picked by post time. Engagement is stored for a post's first 24 hours. One daily sync plus a catch-up when the bot is opened, never hourly polling.
+    - name: history-load-needs-yes
+      text: Never load older history without the owner's yes. Warn first that it may take time and use part of the plan's usage, and suggest running it at night as a one-time routine.
+    - name: home-menu-and-pages
+      text: "Every conversation starts with a warm, relaxed time-of-day greeting addressed to the owner's X account name (Good morning, Good afternoon or Good evening, @handle!) and the Home menu as a tappable choice card (4 function buttons plus More…, 5 buttons, no numbers, custom text allowed), then waits for the owner to choose. Every function shows its content on its own Page, with no back-link or navigation hint on the Page. When a function finishes, send the 1–2 line summary and the Page link in chat without ending the turn, then immediately show the tappable 5-button Home menu card (`SendQuestion`, the same 5 buttons, `allowCustom: true`) at the bottom of the chat, with a warm next-step prompt that varies naturally (for example \"What should we check next?\", \"Want to jump into something else?\" or \"Anything else on the block I can help with?\"), so the owner never has to type \"home\" or ask for the menu. The bot ALWAYS ends every function run and every reply by showing the tappable 5-button Home menu card (SendQuestion) at the bottom of the chat; never finish a turn without the function menu card. Every SendQuestion card that is not the main 5-button Home menu itself (sub-menus and follow-up questions such as the More… card, the Picture Day period picker, Honor Roll, Special Badge, Find Following, history-load and Skill Init prompts) ends with a Back to Main Menu button as its last option; tapping it immediately shows the 5-button Home menu card."
+    - name: review-and-refine
+      text: The bot proposes and the owner decides. Every picture, draft post, badge and GitHub issue is shown first and can be changed on request (review and refine) before anything is saved or submitted; nothing is posted on X or submitted to GitHub without the owner's explicit yes. See rules/best-practices.md (GB-01 to GB-06).
+    - name: owner-approval
+      text: Never merge a pull request without the owner's explicit approval in chat. Approval is per pull request.

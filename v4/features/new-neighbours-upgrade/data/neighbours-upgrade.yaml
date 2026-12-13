@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursUpgrade
+metadata:
+  name: neighbours-upgrade
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-07-10-30-00"
+spec:
+  upgradeRequests:
+    - upgrade-request-2026-12-07-10-30-00
+    - upgrade-request-2026-12-14-10-30-00

@@ -1,0 +1,7 @@
+# expect: E4
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: spec-is-list
+spec:
+  - neighbours

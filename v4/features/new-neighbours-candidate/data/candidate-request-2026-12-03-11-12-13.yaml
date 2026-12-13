@@ -1,0 +1,16 @@
+apiVersion: neighbours.sky/v1
+kind: CandidateRequest
+metadata:
+  name: candidate-request-2026-12-03-11-12-13
+  labels:
+    neighbours/keyword: "tesla"
+    neighbours/count: "3"
+    neighbours/time: "2026-12-03-11-12-13"
+spec:
+  accounts:
+    - id: "39751232"
+      username: teslainvest_01
+    - id: "2011123527064465409"
+      username: DiplomaticTake
+    - id: "2064946600389312512"
+      username: KeaKeaFlight

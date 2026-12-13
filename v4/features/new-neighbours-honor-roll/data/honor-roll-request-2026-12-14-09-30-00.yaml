@@ -1,0 +1,21 @@
+apiVersion: neighbours.sky/v1
+kind: HonorRollRequest
+metadata:
+  name: honor-roll-request-2026-12-14-09-30-00
+  labels:
+    neighbours/source: "manual"
+    neighbours/count: "5"
+    neighbours/time: "2026-12-14-09-30-00"
+spec:
+  accounts:
+    - id: "1000000000000000001"
+      username: example_neighbour_1
+      name: Example Neighbour One
+    - id: "1000000000000000002"
+      username: example_neighbour_2
+    - id: "1000000000000000003"
+      username: example_neighbour_3
+    - id: "1000000000000000007"
+      username: example_neighbour_7
+    - id: "1000000000000000008"
+      username: example_neighbour_8

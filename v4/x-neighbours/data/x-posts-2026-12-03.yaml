@@ -1,0 +1,47 @@
+apiVersion: neighbours.sky/v1
+kind: XPosts
+metadata:
+  name: x-posts-2026-12-03
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/date: "2026-12-03"
+    neighbours/time: "2026-12-07-09-00-00"
+spec:
+  posts:
+    - id: "3000000000000000003"
+      time: "2026-12-03-18-20-00"
+      name: "First real snowstorm of the season and FSD handled the whole drive home without"
+      repliedAccounts:
+        - id: "1000000000000000007"
+          username: example_neighbour_7
+          name: Example Seven
+          time: "2026-12-04-07-28-00"
+        - id: "1000000000000000008"
+          username: example_neighbour_8
+          time: "2026-12-04-08-35-00"
+        - id: "1000000000000000009"
+          username: example_neighbour_9
+          time: "2026-12-05-06-42-00"
+      quotedAccounts:
+        - id: "1000000000000000008"
+          username: example_neighbour_8
+          time: "2026-12-04-08-56-00"
+      likedAccounts:
+        - id: "1000000000000000007"
+          username: example_neighbour_7
+          name: Example Seven
+        - id: "1000000000000000008"
+          username: example_neighbour_8
+        - id: "1000000000000000009"
+          username: example_neighbour_9
+        - id: "1000000000000000010"
+          username: example_neighbour_10
+        - id: "1000000000000000011"
+          username: example_neighbour_11
+        - id: "1000000000000000012"
+          username: example_neighbour_12
+      repostedAccounts:
+        - id: "1000000000000000007"
+          username: example_neighbour_7
+        - id: "1000000000000000010"
+          username: example_neighbour_10

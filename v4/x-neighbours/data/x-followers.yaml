@@ -1,0 +1,41 @@
+apiVersion: neighbours.sky/v1
+kind: XFollowers
+metadata:
+  name: x-followers
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/x-user-id: "42653859"
+    neighbours/start-time: "2026-12-01-06-00-00"
+    neighbours/time: "2026-12-08-06-00-00"
+spec:
+  # Follow relationships only: id, username and the days a sync saw them start or end.
+  followers:
+    - id: "1000000000000000001"
+      username: example_neighbour_1
+      firstSeenDate: "2026-12-01"
+    - id: "1000000000000000002"
+      username: example_neighbour_2
+      firstSeenDate: "2026-12-01"
+    - id: "1000000000000000007"
+      username: example_neighbour_7
+      firstSeenDate: "2026-12-04"
+    - id: "1000000000000000009"
+      username: example_neighbour_9
+      firstSeenDate: "2026-12-05"
+      leftDate: "2026-12-08"
+    - id: "1000000000000000101"
+      username: example_candidate_1
+      firstSeenDate: "2026-12-07"
+  following:
+    - id: "1000000000000000001"
+      username: example_neighbour_1
+      firstSeenDate: "2026-12-01"
+    - id: "1000000000000000002"
+      username: example_neighbour_2
+      firstSeenDate: "2026-12-01"
+    - id: "1000000000000000101"
+      username: example_candidate_1
+      firstSeenDate: "2026-12-05"
+    - id: "1000000000000000102"
+      username: example_candidate_2
+      firstSeenDate: "2026-12-05"

@@ -1,0 +1,19 @@
+apiVersion: neighbours.sky/v1
+kind: AuditRequest
+metadata:
+  name: audit-request-2026-12-08-09-00-00
+  labels:
+    neighbours/count: "3"
+    neighbours/time: "2026-12-08-09-00-00"
+spec:
+  followBackAccounts:
+    - id: "1000000000000000006"
+      username: example_follower_6
+      reason: Posts about robotaxi, active this week, also liked and reposted your posts
+  notFollowBackAccounts:
+    - id: "1000000000000000007"
+      username: example_follower_7
+      reason: Adult content in bio
+    - id: "1000000000000000008"
+      username: example_follower_8
+      reason: Posts are not about your topics

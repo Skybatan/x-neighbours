@@ -1,0 +1,16 @@
+apiVersion: neighbours.sky/v1
+kind: GhostRequest
+metadata:
+  name: ghost-request-2026-12-13-21-00-00
+  labels:
+    neighbours/count: "2"
+    neighbours/time: "2026-12-13-21-00-00"
+spec:
+  # The owner unfollowed example_ghost_1 and example_ghost_2 on X in between, so the next latest accounts show up.
+  accounts:
+    - id: "1000000000000000023"
+      username: example_ghost_3
+      name: Example Ghost Three
+    - id: "1000000000000000024"
+      username: example_ghost_4
+      name: Example Ghost Four

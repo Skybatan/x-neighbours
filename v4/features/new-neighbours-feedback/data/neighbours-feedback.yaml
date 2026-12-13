@@ -1,0 +1,10 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursFeedback
+metadata:
+  name: neighbours-feedback
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-13-00-10-00"
+spec:
+  feedbackRequests:
+    - feedback-request-2026-12-13-00-12-00

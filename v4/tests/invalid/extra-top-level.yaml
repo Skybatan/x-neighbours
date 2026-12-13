@@ -1,0 +1,9 @@
+# expect: E1
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: extra-top-level
+status:
+  ok: true
+spec:
+  routines: []

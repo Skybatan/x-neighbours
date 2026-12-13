@@ -1,0 +1,9 @@
+# expect: E3
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: label-not-string
+  labels:
+    neighbours/count: 5
+spec:
+  routines: []

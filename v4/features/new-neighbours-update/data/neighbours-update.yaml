@@ -1,0 +1,14 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursUpdate
+metadata:
+  name: neighbours-update
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/x-user-id: "42653859"
+    neighbours/start-time: "2026-12-07-10-31-00"
+    neighbours/time: "2026-12-07-10-31-00"
+    neighbours/timezone: "America_Toronto"
+spec:
+  releaseNotes:
+    - version: "4.0.0"
+      time: "2026-12-07-10-31-00"

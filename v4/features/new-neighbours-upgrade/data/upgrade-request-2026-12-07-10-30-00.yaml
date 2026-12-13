@@ -1,0 +1,71 @@
+apiVersion: neighbours.sky/v1
+kind: UpgradeRequest
+metadata:
+  name: upgrade-request-2026-12-07-10-30-00
+  labels:
+    neighbours/from-version: "3.0.0"
+    neighbours/to-version: "4.0.0"
+    neighbours/trigger: "owner"
+    neighbours/outcome: "upgraded"
+    neighbours/time: "2026-12-07-10-30-00"
+spec:
+  # Sample only. v4 is not released, and the legacy import is still TODO in the migrate skill.
+  migrationPlan:
+    changes:
+      - area: data
+        change: Saved data moves from the v3.0 JSON store to YAML files (neighbours.sky/v1)
+      - area: settings
+        change: config.json settings move to x-neighbours-settings.yaml, with new defaults per feature
+      - area: skills
+        change: One core skill writes core data; each feature has its own skill; Orientation (new owners) and Update (existing owners) replace the v3 first run
+      - area: routines
+        change: One daily posts and followers sync, morning and night 24h Reports; the Monday update check runs Upgrade
+    steps:
+      - name: import-legacy-data
+        area: data
+        action: Import the v3.0 JSON store into XPosts and XNeighbours
+        runBy: x-neighbours-migrate
+        migrateSection: legacy-import
+        approvalRequired: true
+        status: done
+      - name: move-settings
+        area: settings
+        action: Write x-neighbours-settings.yaml from config.json and keep the owner's values
+        runBy: x-neighbours-core
+        status: done
+      - name: create-feature-parents
+        area: data
+        action: Create the parent file of each feature that is missing
+        runBy: x-neighbours-orientation
+        status: done
+      - name: add-followers-tracking
+        area: data
+        action: Run the first followers sync so follows and follow-backs are tracked in XFollowers
+        runBy: x-neighbours-core
+        status: done
+      - name: show-release-note
+        area: skills
+        action: Show the 4.0 release note, offer Skill Init, then the Home menu
+        runBy: x-neighbours-update
+        status: done
+      - name: offer-sync-routine
+        area: routines
+        action: Offer the daily XPosts sync; create it only if the owner says yes
+        runBy: x-neighbours-orientation
+        approvalRequired: true
+        status: skipped
+    checks:
+      - name: validate
+        result: passed
+      - name: api-version
+        result: passed
+      - name: orientation
+        result: passed
+    rollback:
+      backup: upgrade-backup-2026-12-07-10-30-00
+      status: kept
+    approval:
+      required: true
+      decision: approved
+      time: "2026-12-07-10-28-00"
+    orientationRerun: true

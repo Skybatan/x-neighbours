@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursPictureDay
+metadata:
+  name: neighbours-picture-day
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-01-09-00-00"
+spec:
+  pictureDayRequests:
+    - picture-day-request-2026-12-01-09-00-00
+    - picture-day-request-2026-12-05-20-00-00

@@ -1,0 +1,51 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: routines
+  labels:
+    neighbours/timezone: "America_Toronto"
+  annotations:
+    description: Suggested schedules only. Portal has no routine; the owner opens it from the Home menu. Orientation (new owners) and Update (existing owners) offer them and create a live routine only for the ones the owner accepts.
+spec:
+  routines:
+    - name: daily-sync
+      cron: "0 6 * * *"
+      skill: x-neighbours-core
+      writes: x-neighbours/data
+      prompt: Run the x-neighbours-core skill, mode E (followers sync) then mode A (posts sync, engagement only for posts younger than 24 hours). Say how many posts, accounts, new followers and follow-backs were added. Read-only on X.
+    - name: history-load
+      cron: "0 2 * * *"
+      once: true
+      skill: x-neighbours-core
+      writes: x-neighbours/data
+      prompt: Run the x-neighbours-core skill, mode F (history load), only because the owner agreed to it. Continue from x-sync.yaml, stop at the read limit, and say how far back the posts now reach. Remove this one-time routine when history.status is done. Read-only on X.
+    - name: morning-period-report
+      cron: "0 8 * * *"
+      skill: x-neighbours-period-report
+      writes: features/new-neighbours-period-report/data
+      prompt: Run the x-neighbours-period-report skill for the last 24 hours (slot morning), after the usual catch-up sync. Build the 24h Report Page (totals strip, then the neighbours stacked bar chart with linked name labels) and give the owner one or two lines plus the Page link. No X calls in the report.
+    - name: night-period-report
+      cron: "0 21 * * *"
+      skill: x-neighbours-period-report
+      writes: features/new-neighbours-period-report/data
+      prompt: Run the x-neighbours-period-report skill for the last 24 hours (slot night), after the usual catch-up sync. Build the 24h Report Page (totals strip, then the neighbours stacked bar chart with linked name labels) and give the owner one or two lines plus the Page link. No X calls in the report.
+    - name: weekly-audit
+      cron: "0 10 * * 0"
+      skill: x-neighbours-audit
+      writes: features/new-neighbours-audit/data
+      prompt: Run the x-neighbours-audit skill for followers the owner does not follow back, with the settings count. Suggest only. Read-only on X.
+    - name: monthly-picture-day
+      cron: "30 9 1 * *"
+      skill: x-neighbours-picture-day
+      writes: features/new-neighbours-picture-day/data
+      prompt: Run the x-neighbours-picture-day skill with the settings defaults and give the owner the picture. If older days are missing, ask before any history load. Read-only on X.
+    - name: monthly-honor-roll
+      cron: "45 9 1 * *"
+      skill: x-neighbours-honor-roll
+      writes: features/new-neighbours-honor-roll/data
+      prompt: Run the x-neighbours-honor-roll skill for the last month with the settings defaults and give the owner the draft post. Read-only on X.
+    - name: monday-update-check
+      cron: "0 10 * * 1"
+      skill: x-neighbours-upgrade
+      writes: features/new-neighbours-upgrade/data
+      prompt: Run the x-neighbours-upgrade skill (draft) to check for a new release. If there is one, show the owner the migration plan and ask. Never upgrade without a yes. Read-only on X.

@@ -1,0 +1,22 @@
+apiVersion: neighbours.sky/v1
+kind: PortalRequest
+metadata:
+  name: portal-request-2026-12-04-09-15-00
+  labels:
+    neighbours/window: "day"
+    neighbours/period-start: "2026-12-03-09-15-00"
+    neighbours/period-end: "2026-12-04-09-15-00"
+    neighbours/count: "5"
+    neighbours/time: "2026-12-04-09-15-00"
+spec:
+  accounts:
+    - id: "1000000000000000008"
+      username: example_neighbour_8
+    - id: "1000000000000000007"
+      username: example_neighbour_7
+    - id: "1000000000000000010"
+      username: example_neighbour_10
+    - id: "1000000000000000009"
+      username: example_neighbour_9
+    - id: "1000000000000000011"
+      username: example_neighbour_11

@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursGhost
+metadata:
+  name: neighbours-ghost
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-13-09-00-00"
+spec:
+  ghostRequests:
+    - ghost-request-2026-12-13-09-00-00
+    - ghost-request-2026-12-13-21-00-00

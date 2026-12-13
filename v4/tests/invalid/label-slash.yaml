@@ -1,0 +1,9 @@
+# expect: E3
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: label-slash
+  labels:
+    neighbours/timezone: "America/Toronto"
+spec:
+  routines: []
