@@ -2,6 +2,28 @@
 
 Changes to the new X Neighbours design in this folder. Repo-wide changes go in the root [CHANGELOG.md](../CHANGELOG.md).
 
+## 2026-12-13
+
+### 4.0.0
+
+X Neighbours v4: Holiday Update 🎄
+
+Built "code first" this time, and the source is on [GitHub](https://github.com/Skybatan/x-neighbours). It uses about 90% fewer X API calls, and I cut features that duplicated the X app.
+
+The idea is still connection. Good neighbours don't need to show up every day, but stopping by to say hi matters. On X, we watch out for each other.
+
+First stable v4 release. `spec.version` in [bot.yaml](bot.yaml) moves from `4.0.0-alpha.4` to `4.0.0`. The v4 bot files stay in this `v4/` folder; the released v3 bot at the repo root is unchanged.
+
+Summary of the alpha changes since the first v4 drafts:
+
+- **One Home menu:** a warm time-of-day greeting by X account name, then one tappable menu card (24h Report, Portal, Picture Day and more under **More…**). Every function shows its content on its own Page, and the menu card always comes back at the bottom of the chat.
+- **Stored data, fewer X calls:** one core skill keeps the owner's posts with their first-24-hour engagement, followers and following, the Good Neighbours list and settings as YAML. Reports read the stored data, and the 1-hour cache (DATA-08) means 24-hour functions reuse a recent sync instead of calling X again.
+- **Features:** 24h Report (24 hours only, with charts), Portal (quick links to say hi), Picture Day (classic ring collage, drawn by a bundled renderer), Honor Roll, Follower Audit, Ghost Neighbours, Find Following, Special Badge, Good Neighbours list manager, Feedback, Skill Init, Orientation for new owners and Update for existing owners.
+- **Removed features that duplicated the X app**, such as the Good Neighbours Newsletter (replaced by Portal).
+- **Your history is kept:** live data lives in a user-level folder outside any single bot (DATA-07), and a new v4 bot imports the v3 Good Neighbours list automatically when it finds one.
+- **Plain chat messages** (GB-07): short, everyday wording, no technical terms.
+- Still **read-only on X**: the bot never posts, follows, likes, reposts or sends a DM.
+
 ## 2026-12-12
 
 ### 4.0.0-alpha.4

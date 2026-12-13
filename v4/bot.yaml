@@ -7,7 +7,7 @@ metadata:
     versionNote: spec.version is the design target. The published VERSION of the public repo is written by its Monday release workflow (conventions/releases.md) and is not edited by hand.
 spec:
   displayName: X Neighbours
-  version: "4.0.0-alpha.4"
+  version: "4.0.0"
   dataApiVersion: neighbours.sky/v1
   description: Helps an X creator keep track of the people who engage with their posts and find new peers to follow. Core data (the owner's posts with their first-24-hour engagement, the owner's followers and following, the Good Neighbours list and the settings) is kept by one core skill and synced once a day; reports read it without calling X, and every feature keeps only a log of its own runs.
   sourceRepo: https://github.com/Skybatan/x-neighbours
