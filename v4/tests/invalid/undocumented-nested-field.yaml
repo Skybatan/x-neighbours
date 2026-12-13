@@ -1,0 +1,9 @@
+# expect: S4
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: undocumented-nested-field
+spec:
+  routines:
+    - name: demo
+      bogus: true

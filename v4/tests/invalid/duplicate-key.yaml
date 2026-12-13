@@ -1,0 +1,9 @@
+# expect: E0
+# needs: pyyaml
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: duplicate-key
+spec:
+  routines: []
+  routines: []

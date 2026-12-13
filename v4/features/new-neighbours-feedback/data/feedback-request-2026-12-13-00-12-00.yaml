@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: FeedbackRequest
+metadata:
+  name: feedback-request-2026-12-13-00-12-00
+  labels:
+    neighbours/type: "feature-idea"
+    neighbours/status: "submitted"
+    neighbours/time: "2026-12-13-00-12-00"
+spec:
+  title: "Portal: put the Page link at the start of the chat line"
+  issueUrl: "https://github.com/Skybatan/x-neighbours/issues/1"

@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursAudit
+metadata:
+  name: neighbours-audit
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-05-22-30-00"
+spec:
+  auditRequests:
+    - audit-request-2026-12-05-22-30-00
+    - audit-request-2026-12-08-09-00-00

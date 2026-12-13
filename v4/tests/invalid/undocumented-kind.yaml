@@ -1,0 +1,7 @@
+# expect: S1
+apiVersion: neighbours.sky/v1
+kind: XNeighboursScores
+metadata:
+  name: undocumented-kind
+spec:
+  routines: []

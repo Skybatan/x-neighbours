@@ -1,0 +1,7 @@
+# expect: E2
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: some-other-name
+spec:
+  routines: []

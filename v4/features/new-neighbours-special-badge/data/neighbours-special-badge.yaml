@@ -1,0 +1,10 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursSpecialBadge
+metadata:
+  name: neighbours-special-badge
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-08-20-00-00"
+spec:
+  specialBadgeRequests:
+    - special-badge-request-2026-12-08-20-00-00

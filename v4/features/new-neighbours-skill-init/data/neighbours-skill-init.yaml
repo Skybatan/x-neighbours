@@ -1,0 +1,10 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursSkillInit
+metadata:
+  name: neighbours-skill-init
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-07-09-05-00"
+spec:
+  skillInitRequests:
+    - skill-init-request-2026-12-07-09-12-00

@@ -1,0 +1,16 @@
+apiVersion: neighbours.sky/v1
+kind: CandidateRequest
+metadata:
+  name: candidate-request-2026-12-05-09-15-00
+  labels:
+    neighbours/keyword: "fsd"
+    neighbours/count: "3"
+    neighbours/time: "2026-12-05-09-15-00"
+spec:
+  accounts:
+    - id: "2095946293034266624"
+      username: iCleanAI
+    - id: "1666064531817209856"
+      username: tonybarber68390
+    - id: "1309490345068113920"
+      username: SantoroSystems

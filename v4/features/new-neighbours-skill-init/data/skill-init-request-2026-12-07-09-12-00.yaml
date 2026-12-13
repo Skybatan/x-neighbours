@@ -1,0 +1,19 @@
+apiVersion: neighbours.sky/v1
+kind: SkillInitRequest
+metadata:
+  name: skill-init-request-2026-12-07-09-12-00
+  labels:
+    neighbours/trigger: "orientation"
+    neighbours/post-count: "100"
+    neighbours/result: "edited"
+    neighbours/time: "2026-12-07-09-12-00"
+spec:
+  # Which settings fields changed. The values are in x-neighbours-settings.yaml; the analysis is never stored.
+  fields:
+    - candidate.keyword
+    - candidate.relatedTerms
+    - candidate.topicFigure
+    - candidate.ownerStance
+    - ratioBand.tolerancePercent
+    - features[portal].count
+    - features[period-report].hours

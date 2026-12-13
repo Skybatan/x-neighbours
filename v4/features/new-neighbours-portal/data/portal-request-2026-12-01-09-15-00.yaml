@@ -1,0 +1,19 @@
+apiVersion: neighbours.sky/v1
+kind: PortalRequest
+metadata:
+  name: portal-request-2026-12-01-09-15-00
+  labels:
+    neighbours/window: "day"
+    neighbours/period-start: "2026-11-30-09-15-00"
+    neighbours/period-end: "2026-12-01-09-15-00"
+    neighbours/count: "3"
+    neighbours/time: "2026-12-01-09-15-00"
+spec:
+  # Last 24h Neighbours only (second section, at the bottom). The Good Neighbours List (first section, on top) is the list itself.
+  accounts:
+    - id: "1000000000000000001"
+      username: example_neighbour_1
+    - id: "1000000000000000002"
+      username: example_neighbour_2
+    - id: "1000000000000000004"
+      username: example_neighbour_4

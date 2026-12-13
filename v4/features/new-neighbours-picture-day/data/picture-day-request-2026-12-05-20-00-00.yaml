@@ -1,0 +1,31 @@
+apiVersion: neighbours.sky/v1
+kind: PictureDayRequest
+metadata:
+  name: picture-day-request-2026-12-05-20-00-00
+  labels:
+    neighbours/source: "manual"
+    neighbours/window: "week"
+    neighbours/period-start: "2026-11-28-20-00-00"
+    neighbours/period-end: "2026-12-05-20-00-00"
+    neighbours/data: "synced"
+    neighbours/rings: "3"
+    neighbours/count: "5"
+    neighbours/time: "2026-12-05-20-00-00"
+spec:
+  accounts:
+    - rank: 1
+      id: "1000000000000000001"
+      username: example_neighbour_1
+      name: Example Neighbour One
+    - rank: 2
+      id: "1000000000000000002"
+      username: example_neighbour_2
+    - rank: 3
+      id: "1000000000000000003"
+      username: example_neighbour_3
+    - rank: 4
+      id: "1000000000000000007"
+      username: example_neighbour_7
+    - rank: 5
+      id: "1000000000000000008"
+      username: example_neighbour_8

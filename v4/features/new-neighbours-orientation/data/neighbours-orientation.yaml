@@ -1,0 +1,44 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursOrientation
+metadata:
+  name: neighbours-orientation
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/x-user-id: "42653859"
+    neighbours/start-time: "2026-12-07-09-00-00"
+    neighbours/time: "2026-12-07-09-14-00"
+    neighbours/timezone: "America_Toronto"
+spec:
+  # Setup state only. Each step is recorded once, when it first finishes, is scheduled or is skipped.
+  # The greeting and Home menu come first; the setup steps run behind it.
+  steps:
+    - name: connect-x
+      status: done
+      time: "2026-12-07-09-00-00"
+    - name: home-menu
+      status: done
+      time: "2026-12-07-09-00-10"
+    - name: bot-profile
+      status: done
+      time: "2026-12-07-09-01-00"
+    - name: rules
+      status: done
+      time: "2026-12-07-09-01-30"
+    - name: feature-parents
+      status: done
+      time: "2026-12-07-09-02-00"
+    - name: seed-data
+      status: done
+      time: "2026-12-07-09-05-00"
+    - name: skill-init
+      status: done
+      time: "2026-12-07-09-12-00"
+    - name: neighbours-list
+      status: skipped
+      time: "2026-12-07-09-13-00"
+    - name: history-load
+      status: scheduled
+      time: "2026-12-07-09-13-30"
+    - name: routines
+      status: done
+      time: "2026-12-07-09-14-00"

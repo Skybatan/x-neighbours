@@ -1,0 +1,15 @@
+apiVersion: neighbours.sky/v1
+kind: PeriodReportRequest
+metadata:
+  name: period-report-request-2026-12-01-09-00-00
+  labels:
+    neighbours/window: "day"
+    neighbours/slot: "morning"
+    neighbours/period-start: "2026-11-30-09-00-00"
+    neighbours/period-end: "2026-12-01-09-00-00"
+    neighbours/count: "1"
+    neighbours/time: "2026-12-01-09-00-00"
+spec:
+  # Post ids only. The reply, quote, repost and like numbers are counted again from XPosts.
+  posts:
+    - postId: "3000000000000000002"

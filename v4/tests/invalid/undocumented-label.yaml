@@ -1,0 +1,9 @@
+# expect: S2
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: undocumented-label
+  labels:
+    neighbours/score: "9"
+spec:
+  routines: []

@@ -1,0 +1,7 @@
+# expect: E5
+apiVersion: sky.neighbours.x/v1
+kind: XNeighboursRoutines
+metadata:
+  name: wrong-api-version
+spec:
+  routines: []

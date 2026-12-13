@@ -1,0 +1,34 @@
+apiVersion: neighbours.sky/v1
+kind: XPosts
+metadata:
+  name: x-posts-2026-11-30
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/date: "2026-11-30"
+    neighbours/time: "2026-12-07-09-00-00"
+spec:
+  posts:
+    - id: "3000000000000000002"
+      time: "2026-11-30-20-05-00"
+      name: "40,000 km on my Model Y and 86% of it on FSD. A few thoughts after 14 months of"
+      repliedAccounts:
+        - id: "1000000000000000001"
+          username: example_neighbour_1
+          time: "2026-12-01-07-07-00"
+        - id: "1000000000000000002"
+          username: example_neighbour_2
+          time: "2026-12-01-08-14-00"
+      quotedAccounts:
+        - id: "1000000000000000001"
+          username: example_neighbour_1
+          time: "2026-12-01-07-28-00"
+      likedAccounts:
+        - id: "1000000000000000001"
+          username: example_neighbour_1
+        - id: "1000000000000000002"
+          username: example_neighbour_2
+        - id: "1000000000000000004"
+          username: example_neighbour_4
+      repostedAccounts:
+        - id: "1000000000000000002"
+          username: example_neighbour_2

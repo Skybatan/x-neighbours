@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursCandidate
+metadata:
+  name: neighbours-candidate
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/start-time: "2026-12-05-11-13-39"
+spec:
+  candidateRequests:
+    - candidate-request-2026-12-05-11-13-39
+    - candidate-request-2026-12-05-22-10-25

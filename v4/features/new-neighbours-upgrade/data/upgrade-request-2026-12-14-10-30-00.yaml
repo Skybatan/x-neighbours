@@ -1,0 +1,11 @@
+apiVersion: neighbours.sky/v1
+kind: UpgradeRequest
+metadata:
+  name: upgrade-request-2026-12-14-10-30-00
+  labels:
+    neighbours/from-version: "4.0.0"
+    neighbours/to-version: "4.0.1"
+    neighbours/trigger: "routine"
+    neighbours/outcome: "nothing-to-migrate"
+    neighbours/time: "2026-12-14-10-30-00"
+spec: {}

@@ -1,0 +1,78 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighboursSettings
+metadata:
+  name: x-neighbours-settings
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/x-user-id: "42653859"
+    neighbours/start-time: "2026-12-01-09-00-00"
+    neighbours/time: "2026-12-07-09-12-00"
+    neighbours/timezone: "America_Toronto"
+spec:
+  # Owner defaults. Every feature skill reads these instead of hard-coding them. Skill Init suggests them from the owner's profile and posts.
+  weights:
+    - name: quote
+      points: 4
+    - name: reply
+      points: 3
+    - name: repost
+      points: 2
+    - name: like
+      points: 1
+  ratioBand:
+    tolerancePercent: 50
+    maxRatio: 3
+  sync:
+    days: 7
+    hour: 6
+    catchUpOnOpen: true
+    engagementHours: 24
+    followers: true
+  history:
+    days: 90
+    hour: 2
+  candidate:
+    keyword: tesla
+    relatedTerms:
+      - FSD
+      - cybertruck
+      - robotaxi
+      - Model Y
+      - Optimus
+    topicFigure:
+      - Elon
+      - Musk
+    ownerStance: positive
+    count: 10
+    activityDays: 3
+    minKeywordPosts: 3
+    recentDays: 14
+    readBudget: 80
+  features:
+    - name: period-report
+      window: day
+      hours:
+        - 8
+        - 21
+      count: 20
+    - name: portal
+      window: day
+      count: 20
+    - name: picture-day
+      source: summary
+      window: week
+      count: 10
+      rings: 3
+      manualOrder: engagement
+    - name: honor-roll
+      source: summary
+      window: month
+      count: 5
+      manualOrder: engagement
+    - name: audit
+      count: 10
+  audit:
+    customRules:
+      - skip accounts with no profile picture
+  orientation:
+    postCount: 100

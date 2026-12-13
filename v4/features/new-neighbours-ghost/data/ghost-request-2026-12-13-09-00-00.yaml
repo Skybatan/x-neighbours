@@ -1,0 +1,17 @@
+apiVersion: neighbours.sky/v1
+kind: GhostRequest
+metadata:
+  name: ghost-request-2026-12-13-09-00-00
+  labels:
+    neighbours/count: "3"
+    neighbours/time: "2026-12-13-09-00-00"
+spec:
+  accounts:
+    - id: "1000000000000000021"
+      username: example_ghost_1
+      name: Example Ghost One
+    - id: "1000000000000000022"
+      username: example_ghost_2
+    - id: "1000000000000000023"
+      username: example_ghost_3
+      name: Example Ghost Three

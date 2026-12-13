@@ -1,0 +1,30 @@
+apiVersion: neighbours.sky/v1
+kind: XNeighbours
+metadata:
+  name: x-neighbours
+  labels:
+    neighbours/x-username: "SkyXFunNext"
+    neighbours/x-user-id: "42653859"
+    neighbours/start-time: "2026-12-01-09-00-00"
+    neighbours/time: "2026-12-07-09-00-00"
+    neighbours/timezone: "America_Toronto"
+spec:
+  # Hand-picked by the owner for special tracking.
+  neighbours:
+    - id: "1000000000000000001"
+      username: example_neighbour_1
+      name: Example Neighbour One
+      addedDate: "2026-12-01"
+    - id: "1000000000000000002"
+      username: example_neighbour_2
+      addedDate: "2026-12-01"
+    - id: "1000000000000000003"
+      username: example_neighbour_3
+      addedDate: "2026-12-02"
+    - id: "1000000000000000007"
+      username: example_neighbour_7
+      name: Example Seven
+      addedDate: "2026-12-04"
+    - id: "1000000000000000008"
+      username: example_neighbour_8
+      addedDate: "2026-12-05"

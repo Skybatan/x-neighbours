@@ -30,3 +30,7 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# v4 bot spec: its example data folders are tracked.
+!/v4/**/data/
+!/v4/**/data/**

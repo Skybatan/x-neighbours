@@ -1,0 +1,8 @@
+# expect: S3
+apiVersion: neighbours.sky/v1
+kind: XNeighboursRoutines
+metadata:
+  name: undocumented-field
+spec:
+  routines: []
+  scores: []
