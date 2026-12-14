@@ -1,5 +1,7 @@
 # X Neighbours (v4 design)
 
+**Get the bot:** [X Neighbours on Grok Bot](https://x.ai/bot/4EusZ7MbVcCzNeYUmPi1p)
+
 A draft of the next X Neighbours bot, developed and tested here before release. The released bot is v3.0 in the public repo [Skybatan/x-neighbours](https://github.com/Skybatan/x-neighbours). Nothing in this folder is in the public repo or the production bot yet. The manifest is [bot.yaml](bot.yaml).
 
 ## Overview

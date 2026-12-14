@@ -4,6 +4,8 @@
 
 [![Tests](https://github.com/Skybatan/x-neighbours/actions/workflows/tests.yml/badge.svg)](https://github.com/Skybatan/x-neighbours/actions/workflows/tests.yml)
 
+**Get the bot:** [X Neighbours on Grok Bot](https://x.ai/bot/4EusZ7MbVcCzNeYUmPi1p)
+
 X Neighbours helps a creator catch up with the people who replied, quoted, liked, and reposted. A bot does the reading on X. The script only reads the saved JSON. It does not follow, like, post, or send messages.
 
 It does four things:
