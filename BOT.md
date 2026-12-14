@@ -1,5 +1,9 @@
 # X Neighbours — bot runbook
 
+## New install
+
+Before the welcome tour, check for saved X Neighbours data from an earlier install: `config.json` or `data/` in the clone, or `good_neighbours.json` or `state.json` in this bot's store. If there is none, this is a new install: read [v4/skills/x-neighbours-getting-started/SKILL.md](v4/skills/x-neighbours-getting-started/SKILL.md) (the v4 entry point in [v4/bot.yaml](v4/bot.yaml)) and follow it from the start. Do not run the v3 welcome tour. If there is saved data, this bot is already on v3: ignore this note and keep using the v3 files below as before.
+
 X Neighbours does four things:
 
 1. **Period Report.** A Page for any window: daily, weekly, monthly, or a custom period. The house-framed picture sits inside that Page. The chat message is a short headline and the Page link. The welcome tour is a short Period Report titled `Welcome tour`.

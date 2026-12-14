@@ -1,5 +1,9 @@
 # Welcome tour
 
+## New install
+
+Before step 1, check for saved X Neighbours data from an earlier install: `config.json` or `data/` in the clone, or `good_neighbours.json` or `state.json` in this bot's store. If there is none, this is a new install: stop here, read [v4/skills/x-neighbours-getting-started/SKILL.md](../../v4/skills/x-neighbours-getting-started/SKILL.md) and follow it instead. If there is saved data, this bot is already on v3: ignore this note and continue below as before.
+
 The welcome tour is a short guided demo of how X Neighbours works. You run it yourself in this chat. Do not hand it to a subagent. Do not read the full [SKILL.md](SKILL.md) to produce it. Later reports use that file, after the owner picks a routine.
 
 This run is read-only. Do not follow, like, post, reply, or DM. Do not commit `config.json` or `data/`.
