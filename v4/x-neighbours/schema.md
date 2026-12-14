@@ -122,7 +122,7 @@ No totals, scores or ranks are stored.
 
 - **File name:** `x-neighbours-settings.yaml`; `metadata.name` is `x-neighbours-settings`.
 - **Cardinality:** one per owner. Created by core mode D after the owner accepts the [Skill Init](../features/new-neighbours-skill-init/skills/x-neighbours-skill-init/SKILL.md) suggestions during [Orientation](../features/new-neighbours-orientation/skills/x-neighbours-orientation/SKILL.md) (or [Update](../features/new-neighbours-update/skills/x-neighbours-update/SKILL.md) adds new fields for an existing owner); changed only on the owner's request. Every feature skill **reads** it for its defaults and never writes it.
-- **Ownership:** `spec` is owner-owned (changed only when the owner asks, written only by the core skill). `neighbours/time` is bot-owned (set when the core skill changes the file).
+- **Ownership:** `spec` is owner-owned (changed only when the owner asks, written only by the core skill). `neighbours/time` is bot-owned (set when the core skill changes the file). `goodNeighboursPageId` is bot-owned too: the core skill saves it when it first writes the Good Neighbours Page.
 
 ### Labels
 
@@ -170,6 +170,7 @@ No totals, scores or ranks are stored.
 | `features[].activeDays` | number | 7 | audit only, **retired**: the simplified audit (2026-12-12) ignores it; an old file may still carry it, and it is never written again |
 | `features[].topicCues` | list of strings | empty | audit only, **retired**: the simplified audit (2026-12-12) ignores it; an old file may still carry it, and it is never written again |
 | `audit.customRules` | list of strings, optional | empty | the owner's own extra Follower Audit rules, in plain words (for example "skip accounts with no profile picture"), added on top of the basic default standard. Written by core mode D only when the owner asks; empty or missing means the basic standard only |
+| `goodNeighboursPageId` | string, optional | the canvas id of the owner's Good Neighbours Page (core mode B, step 6). Saved when the Page is first written and reused to rewrite that same Page after a change. Only the id, never the URL or the list. Missing: no Page has been written yet |
 | `orientation.postCount` | number | 100 | how many of the owner's latest original posts Skill Init reads (50 to 100) |
 
 A field left out of the file means its built-in default. [Skill Init](../features/new-neighbours-skill-init/skills/x-neighbours-skill-init/SKILL.md) tailors the functions by suggesting these values (candidate criteria first); the owner accepts them and core mode D writes them. A request label (`neighbours/source`, `neighbours/count`, `neighbours/window`, `neighbours/rings`) records what that run actually used, so a later change of settings does not rewrite history. Scoring for candidates (the finder's own points) stays in its skill: it is not an engagement score.

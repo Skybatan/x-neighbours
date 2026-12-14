@@ -26,7 +26,7 @@ It exits 0 when there are no errors. Warnings do not fail the run unless `--stri
 | E9 | A parent's request lists name files that exist |
 | S0 to S3 | A `schema.md` is found, and it documents the kind (S1), every label (S2) and every top-level `spec` field (S3) |
 | S4 | Every field inside a list entry (for example `accounts[].name`, `routines[].cron`) is documented in the schema as `...[].field` or in backticks |
-| M0 to M9 | `bot.yaml` and `routines.yaml` match the tree: paths exist, skill names match, kinds are documented, the four fixed feature names and the hard rules are present, routine prompts name their skill; the Home menu is exactly the 5 buttons and the 8-button More… card (last one Back to Main Menu) and every button opens a listed skill (M9); every bundled script in `bot.yaml` `functions[].scripts` exists, compiles and is named in its skill (M8) |
+| M0 to M9 | `bot.yaml` and `routines.yaml` match the tree: paths exist, skill names match, kinds are documented, the four fixed feature names and the hard rules are present, routine prompts name their skill; the Home menu is exactly the 5 buttons and the 6-button More… card and its follow-up cards (last one Back to Main Menu) and every button opens a listed skill (M9); every bundled script in `bot.yaml` `functions[].scripts` exists, compiles and is named in its skill (M8) |
 | K1 | Every `SKILL.md` has a name equal to its folder, and a description |
 | L1 | Every relative Markdown link resolves (code blocks and code spans are skipped) |
 

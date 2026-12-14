@@ -4,6 +4,11 @@ Changes to the new X Neighbours design in this folder. Repo-wide changes go in t
 
 ## 2026-12-13
 
+### 4.0.1
+
+- Good Neighbours is now a Page: a clean list of your neighbours, newest first. To add or remove someone, type `add @handle` or `remove @handle` in chat, and the Page updates.
+- The More… card now fits on one card: Good Neighbours, Follower Audit, Ghost Neighbours, Shout-outs (Honor Roll or Special Badge), Setup & Feedback, Back to Main Menu.
+
 ### 4.0.0
 
 X Neighbours v4: Holiday Update 🎄

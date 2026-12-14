@@ -26,24 +26,22 @@ Evenings and nights use **Good evening**, never "Good night" (that sounds like g
 | 2 | **Portal** — Quick links to say hi to your neighbours | [new-neighbours-portal](new-neighbours-portal/skills/x-neighbours-portal/SKILL.md) |
 | 3 | **Picture Day** — Group thank-you collage of your neighbours | [new-neighbours-picture-day](new-neighbours-picture-day/skills/x-neighbours-picture-day/SKILL.md) |
 | 4 | **Find Following** — Good neighbours candidates in your niche | [new-neighbours-candidate](new-neighbours-candidate/skills/x-keyword-neighbour-finder/SKILL.md) |
-| 5 | **More…** — Good Neighbours, Follower Audit, Ghost Neighbours, Honor Roll, Special Badge, Setup & Feedback | the More card below |
+| 5 | **More…** — Good Neighbours, Follower Audit, Ghost Neighbours, Shout-outs, Setup & Feedback | the More card below |
 
-Tapping **More…** opens a short 8-button card (also `allowCustom: true`):
+Tapping **More…** opens a short six-button card (also `allowCustom: true`; a choice card holds at most 6 options):
 
 | Button | Label | Opens |
 | --- | --- | --- |
 | 1 | **Good Neighbours — View, add or remove your list** | [x-neighbours-core](../x-neighbours/skills/x-neighbours-core/SKILL.md#b-good-neighbours-list-xneighbours), mode B |
 | 2 | **Follower Audit** — Followers worth following back as neighbours | [new-neighbours-audit](new-neighbours-audit/skills/x-neighbours-audit/SKILL.md) |
 | 3 | **Ghost Neighbours** — Accounts you follow who don't follow back | [new-neighbours-ghost](new-neighbours-ghost/skills/x-neighbours-ghost/SKILL.md) |
-| 4 | **Honor Roll** — Public shout-out for your top neighbours | [new-neighbours-honor-roll](new-neighbours-honor-roll/skills/x-neighbours-honor-roll/SKILL.md) |
-| 5 | **Special Badge** — Custom award image for one neighbour | [new-neighbours-special-badge](new-neighbours-special-badge/skills/x-neighbours-special-badge/SKILL.md) |
-| 6 | **Refresh Setup** — Tune the bot to your profile again | [Skill Init](new-neighbours-skill-init/skills/x-neighbours-skill-init/SKILL.md) |
-| 7 | **Feedback** — Share an idea or bug report | [new-neighbours-feedback](new-neighbours-feedback/skills/x-neighbours-feedback/SKILL.md) |
-| 8 | **Back to Main Menu** | the 5-button Home menu card |
+| 4 | **Shout-outs — Honor Roll or Special Badge** | a follow-up card: **Honor Roll** — Public shout-out for your top neighbours ([new-neighbours-honor-roll](new-neighbours-honor-roll/skills/x-neighbours-honor-roll/SKILL.md)), **Special Badge** — Custom award image for one neighbour ([new-neighbours-special-badge](new-neighbours-special-badge/skills/x-neighbours-special-badge/SKILL.md)), **Back to Main Menu** |
+| 5 | **Setup & Feedback — Refresh Setup or Feedback** | a follow-up card: **Refresh Setup** — Tune the bot to your profile again ([Skill Init](new-neighbours-skill-init/skills/x-neighbours-skill-init/SKILL.md)), **Feedback** — Share an idea or bug report ([new-neighbours-feedback](new-neighbours-feedback/skills/x-neighbours-feedback/SKILL.md)), **Back to Main Menu** |
+| 6 | **Back to Main Menu** | the 5-button Home menu card |
 
-**Good Neighbours** (first on the More… card) opens the Good Neighbours manager of [x-neighbours-core](../x-neighbours/skills/x-neighbours-core/SKILL.md#b-good-neighbours-list-xneighbours) (mode B): it shows the owner's current list, then a card to **Add by @handle** or **Remove someone**, and saves only what the owner picks. Opening it reads only the local `x-neighbours.yaml` and never calls the X API for a recommendation list. **Remove someone** matches the picks or typed `@handle`s / display names against the local list (zero X API calls) and confirms who was removed and the new count. The owner can also just type `add @handle`, `remove @handle`, `delete @handle` or `drop @handle` in chat anytime.
+**Good Neighbours** (first on the More… card) opens the Good Neighbours Page of [x-neighbours-core](../x-neighbours/skills/x-neighbours-core/SKILL.md#b-good-neighbours-list-xneighbours) (mode B): a view-only Page titled **Good Neighbours** with the count in the summary, one list of `Display Name (@handle)` links to X (newest first, no avatars), and one short line telling the owner to type `add @handle` or `remove @handle` in chat. The names are no longer posted in chat and there is no Add/Remove card. Opening it reads only the local `x-neighbours.yaml` and never calls the X API for a recommendation list. A typed `add @handle`, `remove @handle`, `delete @handle` or `drop @handle` (one or more handles) works in chat anytime: adding looks up a handle on X only when its id is not already local, removing makes zero X API calls, the bot confirms who changed and the new count in one line, and rewrites the same Page in place (its canvas id is saved as `goodNeighboursPageId` in settings).
 
-**Back to Main Menu on every sub-menu.** Every `SendQuestion` card that is not the main 5-button Home menu itself (sub-menus and follow-up questions: the **More…** card, the Picture Day period picker, Honor Roll questions, Special Badge questions, Find Following prompts, the Good Neighbours manager cards, history-load prompts, Skill Init prompts, and any other question card) ends with a **Back to Main Menu** button as its **last** option. Tapping **Back to Main Menu** immediately shows the 5-button Home menu card.
+**Back to Main Menu on every sub-menu.** Every `SendQuestion` card that is not the main 5-button Home menu itself (sub-menus and follow-up questions: the **More…** card, the Picture Day period picker, Honor Roll questions, Special Badge questions, Find Following prompts, the Shout-outs and Setup & Feedback follow-up cards, history-load prompts, Skill Init prompts, and any other question card) ends with a **Back to Main Menu** button as its **last** option. Tapping **Back to Main Menu** immediately shows the 5-button Home menu card.
 
 A typed answer (custom text) is matched to a function by name or meaning; anything else is answered normally, then the menu card comes back at the bottom of the chat with a next-step prompt. When the runtime cannot show a choice card, list the same labels as short bullets (no numbers) and accept a typed name.
 
@@ -111,13 +109,15 @@ flowchart LR
     home --> pic[Picture Day]
     home --> cand[Find Following]
     home --> more{{More… card}}
-    more --> gn[[Good Neighbours:<br/>manage the list, core mode B]]
+    more --> gn[[Good Neighbours:<br/>view-only Page, core mode B]]
     more --> audit[Follower Audit]
     more --> ghost[Ghost Neighbours]
-    more --> honor[Honor Roll]
-    more --> badge[Special Badge]
-    more -.->|Refresh Setup| init
-    more --> feedback[Feedback]
+    more --> shout{{Shout-outs card}}
+    shout --> honor[Honor Roll]
+    shout --> badge[Special Badge]
+    more --> setup{{Setup &amp; Feedback card}}
+    setup -.->|Refresh Setup| init
+    setup --> feedback[Feedback]
     feedback -.-> gh[GitHub issue:<br/>Skybatan/x-neighbours]
     settings --> cand
     settings --> audit

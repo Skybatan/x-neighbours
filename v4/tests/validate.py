@@ -433,11 +433,12 @@ def check_manifest(root, index, rep):
 
 
 HOME_BUTTONS = ["24h Report", "Portal", "Picture Day", "Find Following", "More…"]
-MORE_BUTTONS = ["Good Neighbours", "Follower Audit", "Ghost Neighbours", "Honor Roll", "Special Badge", "Refresh Setup", "Feedback", "Back to Main Menu"]
+MORE_BUTTONS = ["Good Neighbours", "Follower Audit", "Ghost Neighbours", "Shout-outs", "Setup & Feedback", "Back to Main Menu"]
+MORE_CHOICES = {"shout-outs": ["Honor Roll", "Special Badge", "Back to Main Menu"], "setup-feedback": ["Refresh Setup", "Feedback", "Back to Main Menu"]}
 
 
 def check_home_menu(spec, skills, rep):
-    """The 5-button Home menu and the 7-button More… card must match the design and open real skills."""
+    """The 5-button Home menu and the 6-button More… card (with its follow-up cards) must match the design and open real skills."""
     menu = ((spec.get("home") or {}).get("menu")) or {}
     main = [str(b.get("label", "")).split(" — ")[0].strip() for b in menu.get("buttons") or []]
     more = [str(b.get("label", "")).split(" — ")[0].strip() for b in (menu.get("more") or {}).get("buttons") or []]
@@ -445,9 +446,22 @@ def check_home_menu(spec, skills, rep):
         rep.error("M9", "bot.yaml", "Home menu buttons are %r, expected %r" % (main, HOME_BUTTONS))
     if more != MORE_BUTTONS:
         rep.error("M9", "bot.yaml", "More… buttons are %r, expected %r" % (more, MORE_BUTTONS))
-    for b in list(menu.get("buttons") or []) + list((menu.get("more") or {}).get("buttons") or []):
+    more_buttons = (menu.get("more") or {}).get("buttons") or []
+    if len(more_buttons) > 6:
+        rep.error("M9", "bot.yaml", "the More… card has %d buttons; a choice card holds at most 6" % len(more_buttons))
+    follow = []
+    for b in more_buttons:
+        if b.get("opens") in MORE_CHOICES:
+            ch = b.get("choices") or []
+            names = [str(c.get("label", "")).split(" — ")[0].strip() for c in ch]
+            if names != MORE_CHOICES[b["opens"]]:
+                rep.error("M9", "bot.yaml", "follow-up card %r has %r, expected %r" % (b.get("opens"), names, MORE_CHOICES[b["opens"]]))
+            if len(ch) > 6:
+                rep.error("M9", "bot.yaml", "follow-up card %r has more than 6 options" % b.get("opens"))
+            follow += ch
+    for b in list(menu.get("buttons") or []) + more_buttons + follow:
         target = b.get("opens")
-        if target not in skills and target not in ("home", "more"):
+        if target not in skills and target not in ("home", "more", "shout-outs", "setup-feedback"):
             rep.error("M9", "bot.yaml", "button %r opens %r, which is not a skill in bot.yaml" % (b.get("label"), target))
     last = ((menu.get("more") or {}).get("buttons") or [{}])[-1]
     if last.get("opens") != "home":
