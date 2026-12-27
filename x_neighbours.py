@@ -2868,7 +2868,7 @@ def main():
             draw_circle(
                 data, me, activity["ranked"], picture_path,
                 rings=cfg["rings"], show_names=cfg["show_names"],
-                subtitle=SUBTITLES["both"].get(key, f"Top neighbours, {label.lower()}"),
+                subtitle=SUBTITLES[mode].get(key, f"Top neighbours, {label.lower()}"),
                 theme=cfg["theme"])
         thanks_path = os.path.join(args.out, f"report_{key}_thanks.md")
         more_path = os.path.join(args.out, f"report_{key}_more.json")

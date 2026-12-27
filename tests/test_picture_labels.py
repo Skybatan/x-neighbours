@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """House-framed picture labels use the account display name and @username."""
+import io
 import os
+import shutil
 import sys
 import tempfile
 import unittest
 from collections import Counter
+from contextlib import redirect_stdout
 from types import SimpleNamespace
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import x_neighbours as xn
@@ -162,6 +166,69 @@ class PictureRenderTest(unittest.TestCase):
         with open(handles, "rb") as fh:
             handle_bytes = fh.read()
         self.assertNotEqual(named_bytes, handle_bytes)
+
+
+class SingleModeSubtitleTest(unittest.TestCase):
+    """Single-mode report pictures use the matching likes or replies subtitle."""
+
+    def _picture_subtitles(self, report, windows="week"):
+        tmp = tempfile.mkdtemp(prefix="xn-subtitle-")
+        data = os.path.join(tmp, "data")
+        shutil.copytree(FIXTURES, data)
+        out = os.path.join(tmp, "out")
+        os.makedirs(out)
+        captured = []
+        real_draw = xn.draw_circle
+
+        def spy(*args, **kwargs):
+            captured.append(kwargs.get("subtitle"))
+            return real_draw(*args, **kwargs)
+
+        argv = [
+            "x_neighbours.py",
+            "--config", os.path.join(data, "offline.json"),
+            "--data", data,
+            "--out", out,
+            "--now", "2026-11-16T12:00:00Z",
+            "--windows", windows,
+            "--report", report,
+            "--good-neighbours", os.path.join(data, "good_neighbours.json"),
+        ]
+        with mock.patch.object(xn, "draw_circle", side_effect=spy):
+            with mock.patch.object(sys, "argv", argv):
+                with redirect_stdout(io.StringIO()):
+                    xn.main()
+        return captured
+
+    def test_likes_week_picture_uses_the_likes_subtitle(self):
+        self.assertEqual(
+            self._picture_subtitles("likes"),
+            [xn.SUBTITLES["likes"]["week"]],
+        )
+
+    def test_replies_week_picture_uses_the_replies_subtitle(self):
+        self.assertEqual(
+            self._picture_subtitles("replies"),
+            [xn.SUBTITLES["replies"]["week"]],
+        )
+
+    def test_likes_day_picture_uses_the_likes_subtitle(self):
+        self.assertEqual(
+            self._picture_subtitles("likes", windows="day"),
+            [xn.SUBTITLES["likes"]["day"]],
+        )
+
+    def test_replies_day_picture_uses_the_replies_subtitle(self):
+        self.assertEqual(
+            self._picture_subtitles("replies", windows="day"),
+            [xn.SUBTITLES["replies"]["day"]],
+        )
+
+    def test_both_week_picture_keeps_the_both_subtitle(self):
+        self.assertEqual(
+            self._picture_subtitles("both"),
+            [xn.SUBTITLES["both"]["week"]],
+        )
 
 
 if __name__ == "__main__":
